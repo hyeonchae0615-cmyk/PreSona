@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreSona 리서치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: 차분하고 정돈된 리서치 도구. 결론부터, 군더더기 없이.
+   IDEA: 잘 편집된 조사 보고서 한 장. 여백으로 나누고, 숫자는 크게, 근거는 접어서.
+   PICTURE: 도넛 세 개와 핵심 세 줄이 한 화면에 들어오는 요약 리포트.
+   COLOUR and TYPE: 흰 바탕, 짙은 잉크, 남보라 하나만 강조. 응답 색(남보라·연보라·코랄·회색)은 그래프에서만. IBM Plex Sans KR.
+   LAYOUT: 960px 본문, 테두리 대신 여백과 가는 선, 입력은 단계별 한 열 + 옆 요약. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121318);--soft:light-dark(#f6f6fa,#1b1c23);--line:light-dark(#e8e7ef,#2b2c36);
+--ink:light-dark(#18191d,#ecebf3);--sub:light-dark(#62646f,#a1a2b1);--faint:light-dark(#8d8f9a,#7d7f8c);
+--pri:light-dark(#3d34c9,#9d95ff);--pri-soft:light-dark(#efeeff,#24224a);
+--pos:light-dark(#3d34c9,#8f86ff);--neu:light-dark(#b7b2ee,#5c578f);--neg:light-dark(#e5603f,#ff8b6f);--unk:light-dark(#c9cad2,#4d4e59);
+--a:light-dark(#2f7d55,#6fd3a0);--b:light-dark(#a86a00,#f0b54a);--c:light-dark(#7b7d88,#9b9cab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--pri);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top>div{max-width:1040px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--pri);color:#fff;font-style:normal;font-size:15px}
+.nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--sub);font-size:15px}
+.nav a.on{color:var(--ink);font-weight:600;background:var(--soft)}
+main{max-width:1040px;margin:0 auto;padding:36px max(4vw,16px) 96px}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:22px;line-height:1.35;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--sub);max-width:60ch}
+.muted{color:var(--sub);font-size:14px}
+.faint{color:var(--faint);font-size:13px}
+.sec{padding:40px 0;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0;padding-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.btn.text{border-color:transparent;color:var(--sub);padding:0 10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.req{color:var(--neg)}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea{min-height:84px;resize:vertical;line-height:1.5}
+.field{margin-bottom:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;background:var(--bg);cursor:pointer;font-size:15px;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip small{color:inherit;opacity:.7;margin-left:4px}
+.g{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;font-size:11px;font-weight:700;color:#fff;flex:none;font-style:normal;vertical-align:1px}
+.g.A{background:var(--a)}.g.B{background:var(--b)}.g.C{background:var(--c)}
+.note:empty{display:none}
+.note{background:var(--soft);padding:12px 16px;border-radius:10px;font-size:14px;color:var(--sub)}
+.note.warn{color:var(--ink)}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+.more{color:var(--sub);font-size:14px;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.more::before{content:"+";font-weight:600}
+details[open]>.more::before{content:"−"}
+/* landing */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding:12px 0 48px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.15}
+.hero .lead{max-width:none}
+.preview{background:var(--soft);border-radius:18px;padding:24px}
+.hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hc{background:var(--bg);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.hc b{font-size:15px}
+.hc ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:3px;font-size:13px}
+.hc li{display:flex;gap:6px;align-items:center}
+.hc li span{color:var(--faint);width:84px;flex:none}
+.hc .hq{font-size:13.5px;color:var(--sub);margin:4px 0 0}
+.cmp-t td,.cmp-t th{font-size:14.5px}
+.cmp-t tbody th{color:var(--sub);font-weight:600;white-space:nowrap}
+.pstrip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;background:var(--soft);border-radius:20px;padding:28px 24px}
+.pp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.pp svg{width:min(100px,100%);height:auto;margin-bottom:8px}
+.pp b{font-size:15px}.pp .pj{font-size:13px;color:var(--sub)}
+.pp .pt{display:flex;flex-direction:column;gap:4px;margin-top:6px;align-items:center}
+.pp .pt i{font-style:normal;font-size:12.5px;background:var(--bg);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.venn-wrap{max-width:680px;margin:0 auto}.venn{width:100%;height:auto;display:block}
+.vk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:680px;margin:6px auto 0}
+.vk b{display:block;font-size:16px;margin-bottom:2px}.vk span{font-size:14px;color:var(--sub)}
+@media(max-width:860px){.pstrip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.pstrip{grid-template-columns:repeat(2,minmax(0,1fr));padding:22px 14px}.vk{grid-template-columns:minmax(0,1fr)}}
+.marquee{overflow:hidden;background:var(--soft);border-radius:20px;padding:26px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:mq 70s linear infinite}
+.track .dup{display:flex}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee .pp{width:150px;flex:none;padding:0 8px}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marquee{overflow-x:auto}.track .dup{display:none}}
+.pmap{position:relative;max-width:680px;margin:0 auto 64px;aspect-ratio:16/9;border-left:2px solid var(--line);border-bottom:2px solid var(--line)}
+.pm-q{position:absolute;inset:0;background:linear-gradient(var(--line),var(--line)) 50% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.pm-hl{position:absolute;left:50%;top:0;width:50%;height:50%;background:var(--pri-soft);border-radius:0 14px 0 0}
+.ax{position:absolute;font-size:13px;color:var(--faint);white-space:nowrap}
+.ay-t{left:10px;top:6px}.ay-b{left:10px;bottom:8px}.ax-l{left:10px;bottom:-28px}.ax-r{right:0;bottom:-28px}
+.pt-o{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;width:max-content;max-width:46%}
+.pt-o i{width:16px;height:16px;border-radius:50%;background:var(--c);margin-bottom:6px}
+.pt-o b{font-size:15px}.pt-o span{font-size:13px;color:var(--sub)}
+.pt-o.us i{width:30px;height:30px;background:var(--pri);box-shadow:0 0 0 8px color-mix(in srgb,var(--pri) 18%,transparent)}
+.pt-o.us b{font-size:22px;color:var(--pri)}
+.pm-cap{display:flex;justify-content:space-between;max-width:760px;margin:40px auto 0;font-size:13px;color:var(--sub);font-weight:600}
+@media(max-width:600px){.pmap{aspect-ratio:1/1}.pt-o b{font-size:13.5px}.pt-o span{font-size:12px}.pt-o.us b{font-size:18px}.ax{font-size:12px}}
+.trust.diff{grid-template-columns:repeat(2,1fr);max-width:820px}@media(max-width:600px){.trust.diff{grid-template-columns:1fr}}
+.rprod{display:flex;gap:20px;align-items:center;max-width:820px}
+.rprod figure{margin:0;flex:none;width:168px}.rprod img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+.rprod figcaption{font-size:11px;color:var(--faint);margin-top:4px;text-align:center}
+.rblock{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.rblock:first-of-type{padding-top:6px}
+.rv{text-align:center}.ring{width:200px;height:200px}
+.rcap{margin:6px 0 2px;font-size:17px}.rsub{margin:2px 0 0;font-size:13px;line-height:1.5}
+.dotk{white-space:nowrap;margin:0 3px}.dotk::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c0);margin-right:4px;vertical-align:1px}
+.rt h2{font-size:19px;margin:0 0 14px}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rrow{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) minmax(60px,160px) 72px;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rrow:hover{border-color:var(--pri);background:var(--pri-soft)}
+.rk{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:13px}
+.rl{font-size:16px;font-weight:600}.rb{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.rb i{display:block;height:100%;border-radius:99px}
+.rn{text-align:right;font-weight:600;color:var(--sub);font-size:14px}
+.gnote{margin:12px 0 0;font-size:13px;color:var(--faint);padding-left:14px;border-left:2px solid var(--line)}
+.ins{margin:6px 0 0;padding-left:22px;display:grid;gap:10px}.ins li{font-size:16px;line-height:1.6}
+
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.fx{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.fx .fn{width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.fx p{margin:0;font-size:15.5px;font-weight:500;line-height:1.55;flex:1}.fx .faint{font-size:12.5px}
+.qres{border-top:1px solid var(--line);padding-top:18px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:18px}
+.qr .qt{margin:0 0 8px;font-weight:600}.hbar.sm{grid-template-columns:150px minmax(0,1fr) 44px;padding:4px 0;font-size:14px}.hbar.sm .t{height:10px}.hbar.sm .p{font-size:13.5px;color:var(--sub)}
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.rc{display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font:inherit;color:inherit;cursor:pointer}
+.rc:hover{border-color:var(--pri);box-shadow:0 4px 16px rgba(40,30,120,.07)}
+.rc-h{display:flex;gap:12px;align-items:center}.rc-h svg{width:48px;height:48px;flex:none}.rc-h b{display:block;font-size:15.5px}.rc-h .faint{font-size:12.5px;display:block}
+.rc-b{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.rc-b .ch{margin:0}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:light-dark(#e3f3ea,#1d3a2b);color:light-dark(#22653f,#9fdcb7);font-weight:600}
+.rc-q{font-size:14.5px;line-height:1.55;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.modal{position:fixed;inset:0;background:rgba(15,14,30,.45);display:grid;place-items:center;z-index:50;padding:20px}
+.mbox{position:relative;background:var(--bg);border-radius:20px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:28px}
+.mbox h3{font-size:15px;margin:22px 0 8px;color:var(--sub)}
+.mx{position:absolute;top:14px;right:14px;border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:15px;color:var(--ink)}
+.mdl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:0;font-size:14.5px}.mdl dt{color:var(--sub)}.mdl dd{margin:0}
+.mbox .rc-h svg{width:60px;height:60px}
+@media(max-width:760px){.rblock{grid-template-columns:minmax(0,1fr);gap:18px}.fixes,.qgrid{grid-template-columns:minmax(0,1fr)}.rcards{grid-template-columns:minmax(0,1fr)}.rprod{flex-direction:column;align-items:flex-start}.rprod figure{width:140px}.rrow{grid-template-columns:24px minmax(0,1fr) 66px}.rb{display:none}.mdl{grid-template-columns:minmax(0,1fr)}.mdl dt{margin-top:6px}}
+@media(min-width:761px) and (max-width:1000px){.rcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rh1{font-size:clamp(26px,3.2vw,36px);margin:0 0 20px;line-height:1.3}
+.pcard{border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:28px;align-items:center;background:var(--bg)}
+.pcard.has-img{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.pcard .pk{margin:0 0 4px;font-size:13px;color:var(--sub);font-weight:600}
+.pcard h2{font-size:24px;margin:0 0 10px}.pcard .pd{margin:0;font-size:16.5px;line-height:1.7}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.pchips span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--soft);font-weight:500}
+.pchips span:first-child{background:var(--pri-soft);color:var(--pri);font-weight:700}
+.pimg{margin:0}.pimg img{display:block;width:100%;border-radius:14px}.pimg figcaption{font-size:11.5px;color:var(--faint);margin-top:6px}
+@media(max-width:860px){.pcard.has-img{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}}
+.grp{margin-top:14px;max-width:none;background:var(--soft);border-radius:16px;padding:18px 20px}
+.grp .gt{margin:0 0 12px;font-weight:700;font-size:15px}
+.gr{margin-bottom:14px}.gr p{margin:0 0 6px;font-size:15.5px}.gy{color:var(--pri)}
+.gr .t{display:block;height:12px;border-radius:99px;background:var(--bg);overflow:hidden}.gr .t i{display:block;height:100%;background:var(--pos);border-radius:99px}
+.qres h2{margin-bottom:4px}
+@media(max-width:860px){.rtop{grid-template-columns:minmax(0,1fr);gap:20px}.pimg{order:-1}}
+.insc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.ic{background:var(--pri-soft);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:4px}
+.ic .ib{font-size:34px;font-weight:800;color:var(--pri);letter-spacing:-.5px;line-height:1.15}
+.ic .icap{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.ic p{margin:0;font-size:15px;line-height:1.6;color:var(--sub)}
+@media(max-width:760px){.insc{grid-template-columns:minmax(0,1fr)}}
+.fixes{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+.fx{display:grid!important;grid-template-columns:32px minmax(0,1fr);column-gap:16px;row-gap:4px;align-items:start;padding:18px 22px}
+.fx .fn{grid-row:1/5}.fx>*:not(.fn){grid-column:2}.fx p{font-size:16.5px}
+input::placeholder,textarea::placeholder{color:light-dark(#b9b8c4,#5d5e6a);opacity:1}
+.sheet{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}
+.sh-h{padding:20px 24px;background:var(--soft);border-bottom:1px solid var(--line)}.sh-h b{font-size:21px}
+.sq{padding:20px 24px;border-bottom:1px solid var(--line)}.sq:last-child{border-bottom:0}
+.sq-t{display:flex;gap:8px;font-size:16.5px;font-weight:600;line-height:1.5}.sq-n{color:var(--pri);flex:none}
+.sq-hint{margin:4px 0 10px 34px;font-size:12.5px;color:var(--faint)}
+.sq-o{list-style:none;margin:0 0 0 34px;padding:0;display:grid;gap:8px}
+.sq-o li{display:flex;align-items:center;gap:10px;font-size:15px}
+.sq-o i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.sq-box{margin-left:34px;height:72px;border:1px dashed var(--line);border-radius:10px;background:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px);background-clip:content-box;padding:10px 14px}
+.wiz.one{grid-template-columns:minmax(0,760px)!important}
+.sh-h{display:flex;gap:20px;align-items:stretch}.sh-h img{width:300px;min-height:200px;align-self:stretch;object-fit:cover;border-radius:12px;flex:none}
+@media(max-width:600px){.sh-h{flex-direction:column;align-items:flex-start}.sh-h img{width:100%;min-height:0;aspect-ratio:3/2}}
+.sh-d{margin:8px 0 0;font-size:14.5px;line-height:1.65}.sh-e{margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--sub)}.sh-e b{color:var(--ink);margin-right:4px;font-size:13.5px}
+.sh-hl{margin:8px 0 2px;font-size:15px;font-weight:700;color:var(--ink)}.sh-pts{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:14px}.sh-pts li::before{content:'✓';color:var(--pri);font-weight:800;margin-right:8px}
+textarea.grow{resize:none;overflow:hidden;min-height:46px}
+.rnote{margin:-8px 0 12px;font-size:12.5px;color:var(--faint)}
+.fx .fh{font-size:16.5px;font-weight:700;margin:0;line-height:1.5}.fx .fd{font-size:15px;font-weight:400;color:var(--sub);margin:0;line-height:1.6}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line)}
+.hrow a{border-bottom:0!important}
+.hdel{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:34px}
+.hdel:hover{color:var(--neg);border-color:var(--neg)}.hdel.sure{background:var(--neg);color:#fff;border-color:var(--neg)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps3 div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-weight:700;margin-bottom:10px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--sub)}
+td.us,th.us{background:var(--pri-soft)}
+.scroll{overflow-x:auto}
+.price{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--soft);border-radius:18px;padding:32px}
+.price .big{font-size:40px;font-weight:700;line-height:1}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px}
+/* wizard */
+.wiz{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.stepper{display:flex;gap:8px;margin:0 0 28px;flex-wrap:wrap}
+.stepper span{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--faint)}
+.stepper span b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font-size:13px}
+.stepper span.on{color:var(--ink);font-weight:600}.stepper span.on b{background:var(--pri);border-color:var(--pri);color:#fff}
+.stepper span.done b{background:var(--pri-soft);border-color:var(--pri-soft);color:var(--pri)}
+.stepper i{width:24px;height:1px;background:var(--line);align-self:center;font-style:normal}
+.side{position:sticky;top:84px;background:var(--soft);border-radius:14px;padding:18px;font-size:14px}
+.side dl{margin:0;display:grid;gap:10px}
+.side dt{color:var(--faint);font-size:13px}.side dd{margin:0;font-weight:500}
+.side .pool{font-size:26px;font-weight:700;color:var(--pri);line-height:1.1}
+.qline{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.qline .qn{flex:none;font-weight:700;color:var(--pri);margin-top:1px;min-width:26px}
+.qtools{gap:4px}.qtools .btn:disabled{opacity:.35;cursor:default}
+.exbox{display:grid;justify-items:end;gap:4px}.exbox .clr{font-size:13px;padding:2px 4px;color:var(--sub)}
+.qh{flex:none;cursor:grab;touch-action:none;color:var(--sub);padding:2px;margin-top:1px;border-radius:4px;display:flex}.qh:hover{background:var(--line);color:var(--ink)}
+.qline.drag{position:relative;z-index:5;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.12);border-radius:10px;opacity:.95}.qline.ins-b{box-shadow:inset 0 2px 0 var(--pri)}.qline.ins-a{box-shadow:inset 0 -2px 0 var(--pri)}body.dragging{cursor:grabbing;user-select:none}
+.qline .k{flex:none;font-size:12px;font-weight:600;color:var(--pri);background:var(--pri-soft);border-radius:6px;padding:2px 7px;margin-top:2px}
+.navbar{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.err{color:var(--neg);font-size:14px;min-height:20px;margin-top:8px}
+/* run */
+.bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .4s}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:20px}
+.pc{background:var(--soft);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.pc b{font-size:15px}
+.pc .who{font-size:13px;color:var(--sub)}
+.ch{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;margin:0 4px 4px 0;white-space:nowrap}
+.ch.pos{background:var(--pos);color:#fff}.ch.pos2{background:color-mix(in srgb,var(--pos) 22%,var(--bg));color:var(--pos)}.ch.neg2{background:color-mix(in srgb,var(--neg) 20%,var(--bg));color:var(--neg)}.ch.neu{background:var(--neu);color:light-dark(#2a2470,#fff)}.ch.neg{background:var(--neg);color:#fff}.ch.unk{background:var(--unk);color:light-dark(#3a3b44,#fff)}
+.wait{color:var(--faint);font-size:13px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pri);margin-right:6px;animation:pl 1s infinite alternate}
+@keyframes pl{to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.bar i{transition:none}}
+/* report */
+.rhead h1{font-size:clamp(24px,3vw,32px)}
+.rhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:26px 0 30px}
+.tabs button{border:0;background:none;padding:12px 16px;font-size:16px;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tabs button.on{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.donuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.donut{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.donut svg{width:min(180px,100%);height:auto;display:block}
+.donut .q{font-size:14px;color:var(--sub);min-height:42px;max-width:22ch}
+.donut .s{font-size:13px;color:var(--faint);margin-top:-4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--sub);margin-top:18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c0)}
+.keys{display:grid;gap:0;margin-top:8px}
+.keys>div{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.keys .k{color:var(--sub);font-size:14px}
+.keys .v{font-size:18px;font-weight:600}
+.keys .n{color:var(--sub);font-size:14px;white-space:nowrap}
+.hbar{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:14px;align-items:center;padding:8px 0}
+.hbar .t{height:14px;border-radius:99px;background:var(--soft);overflow:hidden}.hbar .t i{display:block;height:100%;background:var(--pos);border-radius:99px}
+.hbar .p{text-align:right;font-weight:600;font-size:15px}
+.todo{margin:0;padding:0;list-style:none;counter-reset:t}
+.todo li{counter-increment:t;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0}
+.todo li::before{content:counter(t);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700}
+.cmp{background:var(--pri-soft);border-radius:12px;padding:14px 18px;margin-bottom:26px}
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.resp{border-bottom:1px solid var(--line)}
+.resp>summary{display:grid;grid-template-columns:170px minmax(0,1fr) 20px;gap:16px;padding:16px 0;align-items:start}
+.resp>summary::after{content:"⌄";color:var(--faint)}
+.resp[open]>summary::after{content:"⌃"}
+.resp .nm b{display:block;font-size:15px}.resp .nm span{font-size:13px;color:var(--sub)}
+.resp .rs{font-size:15px;margin-top:4px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:4px 0 22px 186px;font-size:14px}
+.detail dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px}
+.detail dt{color:var(--faint)}.detail dd{margin:0}
+.attr{display:flex;gap:6px;align-items:flex-start}
+.empty{padding:48px 16px;text-align:center;color:var(--sub);background:var(--soft);border-radius:14px}
+.hist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;align-items:center}
+.hist .pct{font-size:24px;font-weight:700;color:var(--pri);text-align:right;line-height:1.1}
+.reqs{display:grid;gap:8px}.reqrow{display:flex;gap:10px;align-items:center}.reqrow .qn{flex:none;font-weight:700;color:var(--pri);min-width:26px}.reqrow input{flex:1}
+.rerun{background:var(--soft);border-radius:14px;padding:20px;margin:0 0 26px}
+@media(max-width:860px){.hcards{grid-template-columns:minmax(0,1fr)}.hero,.wiz{grid-template-columns:minmax(0,1fr)}.side{position:static}.detail{padding-left:0;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){main{padding-top:24px}.nav{flex-wrap:nowrap;overflow-x:auto;margin-left:0;width:100%}.nav a{white-space:nowrap;padding:8px 10px;font-size:14px}.steps3,.trust{grid-template-columns:minmax(0,1fr)}.donuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.donut .q{font-size:12.5px;min-height:56px}
+.keys>div{grid-template-columns:minmax(0,1fr) auto}.keys .k{grid-column:1/-1}.hbar{grid-template-columns:100px minmax(0,1fr) 44px}
+.resp>summary{grid-template-columns:minmax(0,1fr) 20px}.resp .nm{grid-column:1/-1}.price{grid-template-columns:minmax(0,1fr)}.detail dl{grid-template-columns:90px minmax(0,1fr)}}
+.steps3,.trust{gap:16px!important}
+.steps3>div,.trust>div{border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;background:var(--bg)}
+.steps3>div h3,.trust>div h3{margin-top:0}.steps3>div p,.trust>div p{margin-bottom:0}
+</style>
+</head>
+<body>
+<header class="top"><div>
+  <a class="logo" href="#home"><i>P</i>PreSona</a>
+  <nav class="nav" id="nav">
+    <a href="#home" data-r="home">서비스 소개</a>
+    <a href="#sample" data-r="sample">샘플 리포트</a>
+    <a href="#new" data-r="new">새 리서치</a>
+    <a href="#history" data-r="history">내 리서치</a>
+  </nav>
+</div></header>
+<main id="view"><p class="muted">불러오는 중이에요…</p></main>
+<script src="vercel-bridge.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view = $('#view');
+let PEOPLE = null, ST = null, SAMPLE = null, AI_STATE = 'loading', SAMPLE_RUN = null;
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('presona.runs') || '[]'); } catch(e){ return []; } },
+  set(v){ try { localStorage.setItem('presona.runs', JSON.stringify(v.slice(0, 20))); } catch(e){} }
+};
+let RUNS = store.get();
+let CUR = null;
+const saveRun = run => { if (run.sample) return; RUNS = [run, ...RUNS.filter(r => r.id !== run.id)]; store.set(RUNS); };
+const getRun = id => id === 'sample' ? SAMPLE_RUN : RUNS.find(r => r.id === id);
+Promise.all([fetch('data/people.json').then(r => r.json()), fetch('data/stats.json').then(r => r.json()), fetch('data/sample.json').then(r => r.json()).catch(() => null)])
+  .then(([p, s, smp]) => { PEOPLE = p; ST = s; SAMPLE_RUN = smp; route(); })
+  .catch(() => { view.innerHTML = '<div class="empty">데이터를 불러오지 못했어요. 새로고침해 주세요.</div>'; });
+if (window.claude && window.claude.use) {
+  window.claude.use('sample').then(f => { SAMPLE = f; AI_STATE = f ? 'ready' : 'off'; if (['#new', '#report', '#sample'].includes(location.hash)) route(); }).catch(() => { AI_STATE = 'off'; });
+} else { AI_STATE = 'off'; }
+
+/* ---------- 샘플러 (설계서의 규칙을 그대로 옮김) ---------- */
+const SRC = {
+  nemo: ['Nemotron-Personas-Korea (NVIDIA, KOSIS 등 기반)', 'A'],
+  hh_age: ['가계동향조사 2025, 가구주 연령별', 'A'],
+  hh_eq: ['가계동향조사 2025 가구주 연령별 × 소득5분위, ÷√가구원수 균등화', 'A'],
+  hh_eq_p: ['가계동향조사 2025 (부모 연령대 가구) × 소득5분위, ÷√가구원수 균등화', 'A'],
+  hh_q: ['가계동향조사 2025 4/4분기, 소득 5분위별', 'A'],
+  kca_val: ['2025 한국의 소비생활지표, 연령·소득별 중요 소비가치', 'A'],
+  kca_ec: ['2025 한국의 소비생활지표, 연령별 전자상거래 이용률', 'A'],
+  kca_cat: ['2025 한국의 소비생활지표, 분야별 소비자문제 유형', 'A'],
+  kca_dig: ['2025 한국의 소비생활지표, 연령별 디지털 이용률', 'A'],
+  food: ['2025 식품소비행태조사, 가구주 연령별', 'A'],
+  plat: ['2025 부가통신사업 실태조사', 'A'],
+  albamon: ['알바몬 대학생 용돈 조사 2024·2025', 'B'],
+  fashion_b: ['오픈서베이 MZ 패션 트렌드 리포트 2026 (보도 기준)', 'B'],
+  rogers: ['로저스 혁신확산이론 + 연령 보정', 'C'],
+  rule: ['PreSona 규칙 (연관 속성으로 추정)', 'C'],
+  kw: ['Nemotron 페르소나의 취미·생활 서술에서 키워드로 추정', 'C']
+};
+const HOUSEHOLD = ['living', 'appliance'];
+const HEALTH_KW = [[/헬스|웨이트|크로스핏|홈트/, '헬스·홈트'], [/요가|필라테스/, '요가·필라테스'], [/러닝|조깅|달리기|마라톤/, '러닝'], [/등산|산행|트레킹/, '등산'], [/자전거|라이딩/, '자전거'], [/수영/, '수영'], [/다이어트|식단 관리|식단을 관리|샐러드|단백질|저당|건강식|칼로리/, '식단 관리'], [/당뇨|혈당/, '혈당 관리'], [/체중|살을 빼|살 빼/, '체중 관리'], [/배드민턴|테니스|클라이밍|축구|농구/, '구기·운동 모임'], [/운동/, '운동']];
+const healthy = pp => /^있음/.test(((pp.attrs || []).find(a => a.k === '건강 관심') || {}).v || '');
+const CATS = {food:'식품', beauty:'뷰티·화장품', fashion:'패션·의류', living:'생활용품', appliance:'소형가전', digital:'앱·디지털 서비스', etc:'기타'};
+const rngOf = seed => { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const wpick = (o, r) => { const ks = Object.keys(o), ws = ks.map(k => Math.max(o[k], 0)); let s = ws.reduce((x, y) => x + y, 0) * r(); for (let i = 0; i < ks.length; i++) { s -= ws.at(i); if (s <= 0) return ks.at(i); } return ks.at(-1); };
+const AB = a => Math.min(Math.max(Math.floor(a / 10) - 2, 0), 4);
+const HB = a => a < 40 ? 0 : a < 50 ? 1 : a < 60 ? 2 : 3;
+const HHK = ['39세이하 가구', '40~49세 가구', '50~59세 가구', '60세이상 가구'];
+const hclass = ft => ft.startsWith('혼자') ? 1 : (ft === '배우자와 거주' || ft.includes('한부모') || /^(어머니|아버지)와 동거$/.test(ft) || /^형제자매와 동거/.test(ft) || ft === '비친족 동거') ? 2 : 3;
+const hsize = (ft, r) => { const c = hclass(ft); return c < 3 ? c : (ft.includes('자녀') || /부모|어머니|아버지/.test(ft)) ? (r() < .5 ? 3 : 4) : 3; };
+const man = won => Math.round(won / 10000);
+
+function build(p, r, cat){
+  const A = []; const put = (k, v, s) => A.push({k, v, g: SRC[s][1], s: SRC[s][0]});
+  const a = p.ag, seg = p.sg, size = hsize(p.ft, r), stu = seg === '대학생·취업준비생';
+  let qw = a >= 65 ? [.40,.25,.15,.12,.08] : a < 30 ? [.25,.25,.22,.16,.12] : [.2,.2,.2,.2,.2];
+  if (seg === '무직·구직' || seg === '은퇴·무직') qw = qw.map((w, i) => w * [2, 1.5, 1, .6, .3].at(i));
+  const q = Number(wpick({0: qw.at(0), 1: qw.at(1), 2: qw.at(2), 3: qw.at(3), 4: qw.at(4)}, r));
+  const tier = ['하', '중하', '중', '중상', '상'].at(q);
+  put(stu ? '가정 형편' : '소비 여력', tier, 'hh_q');
+  const qm = ST.quintSpend.at(q) / 2939;
+  // 돈: 가구 금액을 그대로 쓰지 않고 √가구원수로 균등화해 '1인 몫'으로 바꾼다 (통계청 균등화 소득과 같은 방식)
+  const withParents = /부모|어머니|아버지/.test(p.ft) && a < 40;
+  const headAge = withParents ? a + 28 : a;            // 부모와 사는 청년은 가구주가 부모
+  const b = ST.hhAge[HHK.at(HB(headAge))], n0 = b['가구원수 (명)'];
+  const eq = won => won * qm / Math.sqrt(n0);          // 그 연령대 가구의 1인 환산액
+  const hhOf = won => eq(won) * Math.sqrt(size);       // 이 페르소나 가구 크기로 다시 환산
+  const DISC = ['의류 · 신발', '오락 · 문화', '음식 · 숙박', '기타상품 · 서비스'];
+  const HHSRC = withParents ? 'hh_eq_p' : 'hh_eq';
+  if (stu) {
+    const opts = [[30,35,40],[40,45,50],[45,50,55,60],[55,60,70],[65,70,80]].at(q);
+    const al = Math.round(opts.at(Math.floor(r() * opts.length)) * (size === 1 ? 1.2 : 1));
+    put('본인이 쓰는 돈', '월 ' + al + '만 원 (용돈, 학비·월세 제외)', 'albamon');
+  } else {
+    put('본인이 쓰는 돈', '월 약 ' + man(DISC.reduce((t, k) => t + eq(b[k]), 0)) + '만 원 (외식·옷·여가 등)', HHSRC);
+    put(size === 1 ? '월 생활비' : '1인 환산 생활비', '월 약 ' + man(eq(b['소비지출'])) + '만 원', HHSRC);
+  }
+  if (HOUSEHOLD.includes(cat) || cat === 'food' || !stu && size > 1) {
+    if ((HOUSEHOLD.includes(cat) || cat === 'food') && size > 1) put('가구 월소비 (가구 전체)', '월 약 ' + man(hhOf(b['소비지출'])) + '만 원, ' + size + '인 가구', HHSRC);
+    if (cat === 'food') put('가구 식료품비', '월 약 ' + man(hhOf(b['식료품 · 비주류음료'])) + '만 원', HHSRC);
+    if (HOUSEHOLD.includes(cat)) put('가구 가정용품비', '월 약 ' + man(hhOf(b['가정용품 · 가사서비스'])) + '만 원', HHSRC);
+  }
+  if (cat === 'fashion' && !stu) put('1인 환산 의류비', '월 약 ' + man(eq(b['의류 · 신발'])) + '만 원', HHSRC);
+  if (/자녀/.test(p.ft) && !p.ft.startsWith('자녀') && headAge >= 35 && headAge < 60 && !withParents) put('자녀 교육비', '가구 월 약 ' + man(hhOf(b['교육'])) + '만 원', 'hh_eq');
+  const ab = AB(a), inc = Math.min(q + (q >= 3 ? 1 : 0), 5), V = ['품질', '가격적정성', '안전', '구매편리함', '친환경', '브랜드이미지'];
+  const w = {}; V.forEach(v => { w[v] = (ST.kca.consumption_values_by_age[v].at(ab) + ST.kca.consumption_values_by_income[v].at(inc)) / 2; });
+  const first = wpick(w, r); delete w[first]; const second = wpick(w, r);
+  const nice = v => v === '가격적정성' ? '가격 적정성' : v === '구매편리함' ? '구매 편리함' : v === '브랜드이미지' ? '브랜드 이미지' : v;
+  put('중시 가치', nice(first) + ', ' + nice(second), 'kca_val');
+  const ps = (q <= 1 || first === '가격적정성') ? '높음' : (q >= 4 && first !== '가격적정성') ? '낮음' : '보통';
+  put('가격 민감도', ps, 'rule');
+  const ec = ST.kca.ecommerce_use_by_age, ch = [];
+  if (r() * 100 < ec['모바일쇼핑'].at(ab)) {
+    ch.push('모바일쇼핑');
+    [['SNS플랫폼쇼핑', 'SNS쇼핑'], ['C2C거래(중고)', '중고거래'], ['해외직구', '해외직구'], ['라이브커머스', '라이브커머스']].forEach(([k, l]) => { if (r() < Math.min(ec[k].at(ab) / ec['모바일쇼핑'].at(ab), 1)) ch.push(l); });
+  }
+  put('쇼핑 채널', ch.length ? ch.join(', ') : '오프라인 매장 위주', 'kca_ec');
+  if (ch.includes('모바일쇼핑')) put('주 쇼핑앱', wpick({'쿠팡': 53.6, '네이버쇼핑': 23.6, '11번가·G마켓·SSG 등': 22.8}, r), 'plat');
+  const info = ch.includes('SNS쇼핑') ? 'SNS에서 보고 발견' : wpick({'리뷰·평점 확인': a < 40 ? 50 : 30, '지인 추천': a < 40 ? 20 : 30, '매장에서 직접 확인': a < 40 ? 10 : 30, '검색·비교': 20}, r);
+  put('정보 탐색', info, 'rule');
+  const sh = [1.6, 1.3, 1, .7, .45].at(ab);
+  put('신제품 수용', wpick({'혁신자': 2.5 * sh, '초기 수용자': 13.5 * sh, '초기 다수': 34, '후기 다수': 34 / sh, '지체자': 16 / sh}, r), 'rogers');
+  if (cat === 'food') {
+    const txt = [p.p, p.hb, p.cu].join(' '), hit = [];
+    HEALTH_KW.forEach(([re, l]) => { if (re.test(txt) && !hit.includes(l)) hit.push(l); });
+    put('건강 관심', hit.length ? '있음 (' + hit.slice(0, 2).join(', ') + ')' : '특별히 없음', 'kw');
+  }
+  module(p, r, cat, A, put, {a, ab, seg, size, ch});
+  return {id: p.id, nm: p.nm, sx: p.sx, ag: p.ag, rg: p.rg, sg: seg, ft: p.ft, ht: p.ht, oc: p.oc, p: p.p, hb: p.hb, cu: p.cu, attrs: A};
+}
+function concern(cat, r){ let c = ST.mod[cat].concerns; if (typeof c === 'string') c = ST.mod[c].concerns; return wpick(c.dist, r); }
+function module(p, r, cat, A, put, x){
+  const {a, ab, seg, size, ch} = x;
+  const on = ch.includes('모바일쇼핑') ? 1 : 0.08; // 온라인 쇼핑을 안 하면 온라인 구매처는 거의 나오지 않게
+  if (cat === 'etc') return;
+  if (cat === 'food') {
+    const fb = HB(a), F = ST.food;
+    if (seg === '대학생·취업준비생' && /부모|어머니|아버지/.test(p.ft)) put('식품 구입', '부모님이 장을 봄, 본인은 편의점·배달 위주', 'rule');
+    else { const o = {}; Object.entries(F['주구입장소_1순위']).forEach(([k, v]) => { o[k] = v.at(fb); }); put('식품 주구입처', wpick(o, r), 'food'); }
+    const o2 = {}; Object.entries(F['온라인식품_1순위기준']).forEach(([k, v]) => { o2[k] = v.at(fb); }); put('온라인 식품 기준', wpick(o2, r), 'food');
+    return;
+  }
+  put('망설이는 점', concern(cat, r), 'kca_cat');
+  if (cat === 'beauty') {
+    const y = a < 40;
+    put('피부 타입', wpick({'건성': 25, '지성': 20, '복합성': 35, '민감성': 20}, r), 'rule');
+    put('주 구매처', wpick({'올리브영 등 H&B 매장': y ? 50 : 25, '쿠팡·네이버 등 온라인': 30 * on, '백화점·브랜드 매장': y ? 10 : 25, '홈쇼핑·방문판매': y ? 2 : 15, '다이소 등 저가 매장': 8}, r), 'rule');
+    if (r() < .3 * ST.mod.beauty.ad_distrust_by_age.v.at(ab) / 6.9) put('광고 태도', '효능 광고를 잘 믿지 않음', 'kca_cat');
+  } else if (cat === 'fashion') {
+    if (a < 40 && ch.includes('모바일쇼핑')) {
+      const app = p.sx === '남자' ? wpick({'무신사': 60, '29CM': 10, '네이버쇼핑': 15, '쿠팡': 15}, r)
+        : a < 25 ? wpick({'에이블리': 35, '지그재그': 35, '무신사': 20, '29CM': 10}, r)
+        : a < 30 ? wpick({'지그재그': 35, '무신사': 25, '29CM': 25, '에이블리': 15}, r)
+        : wpick({'29CM': 35, '무신사': 25, '지그재그': 20, 'W컨셉': 20}, r);
+      put('주 패션앱', app, 'fashion_b');
+    } else put('옷 사는 곳', wpick({'백화점·아울렛': 35, '네이버쇼핑': 20 * on, '홈쇼핑': a >= 50 ? 15 : 5, '브랜드 매장': 20, '시장·로드숍': 10}, r), 'rule');
+    put('옷 사는 빈도', wpick({'월 1회 이상': a < 30 ? 30 : 15, '분기 1~2회': 45, '필요할 때만': a < 30 ? 25 : 40}, r), 'rule');
+  } else if (cat === 'living') {
+    put('구매 단위', size === 1 ? '소포장·소량' : wpick({'대용량·묶음': 60, '필요할 때 소량': 40}, r), 'rule');
+    put('구매처', wpick({'쿠팡 등 온라인': 45 * on, '다이소': 25, '대형마트': a >= 30 ? 25 : 10, '동네 마트·편의점': 15}, r), 'rule');
+  } else if (cat === 'appliance') {
+    const small = ['주택 이외의 거처', '다세대주택', '연립주택'].includes(p.ht) || size === 1;
+    put('공간', small ? '좁아서 크기가 중요' : '공간 여유 있음', 'rule');
+    put('A/S·브랜드 중시', wpick({'높음': 25 + a * .6, '보통': 40, '낮음': Math.max(40 - a * .5, 5)}, r), 'rule');
+    put('가전 구매처', wpick({'쿠팡·네이버 등 온라인': (a < 40 ? 50 : 25) * on, '하이마트 등 전자제품 매장': a < 40 ? 20 : 35, '브랜드 공식몰·매장': 15, '홈쇼핑': a < 40 ? 2 : 15, '와디즈 등 크라우드펀딩': (a < 40 ? 8 : 2) * on}, r), 'rule');
+  } else if (cat === 'digital') {
+    const sk = (ST.kca.ecommerce_use_by_age['모바일쇼핑'].at(ab) + ST.kca.ecommerce_use_by_age['금융플랫폼'].at(ab)) / 2;
+    put('디지털 숙련도', r() * 100 < sk * .8 ? '높음' : r() < .6 ? '보통' : '낮음', 'kca_dig');
+    put('개인정보 민감도', r() * 100 < ST.mod.digital.privacy_by_age.v.at(ab) ? '높음' : '보통', 'kca_cat');
+    put('유료 구독', r() < .759 ? '쇼핑 멤버십 등 구독 중' : '유료 구독은 거의 안 함', 'plat');
+    put('앱 사용 습관', r() < .839 ? '같은 용도 앱을 여러 개 비교하며 씀' : '한 앱만 꾸준히 씀', 'plat');
+  }
+}
+window.__PS = (...a) => ({pickPeople, build, rngOf, buildPrompt, healthy});
+const HOUSE_OK = {'1인 가구': ft => hclass(ft) === 1, '2인 가구': ft => hclass(ft) === 2, '3인 이상 가구': ft => hclass(ft) === 3};
+const REGION = {'수도권': ['서울', '경기', '인천']};
+function pickPeople(t, n, seed){
+  const r = rngOf(seed);
+  const pool = PEOPLE.filter(p => p.ag >= t.ageMin && p.ag <= t.ageMax
+    && (t.sex === '전체' || p.sx === t.sex)
+    && (t.seg === '전체' || p.sg === t.seg || (t.seg === '직장인' && p.sg === '직장인·자영업'))
+    && (t.house === '전체' || (HOUSE_OK[t.house] || (() => true))(p.ft))
+    && (t.region === '전국' || (REGION[t.region] || []).includes(p.pv)));
+  const arr = pool.slice();
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return {pool: pool.length, picked: arr.slice(0, n)};
+}
+
+/* ---------- 설문 문항 ---------- */
+const UNK = '판단 불가';
+const TRIAL5 = ['사 보겠다', '사 볼 것 같다', '잘 모르겠다', '안 살 것 같다', '안 사겠다'];
+const TRIAL5D = ['써 보겠다', '써 볼 것 같다', '잘 모르겠다', '안 쓸 것 같다', '안 쓰겠다'];
+const SHORT = {'사 볼 것 같다': '살 듯', '써 볼 것 같다': '쓸 듯', '잘 모르겠다': '모름', '안 살 것 같다': '안 살 듯', '안 쓸 것 같다': '안 쓸 듯', '안 사겠다': '안 삼', '안 쓰겠다': '안 씀', '사지 않겠다': '안 삼', '고민해 보겠다': '고민', '한두 번 더 사 보겠다': '한두 번 더', '거의 안 사겠다': '거의 안 삼', '추천하지 않겠다': '비추천'};
+const CONSUMABLE = ['food', 'beauty', 'living'];
+const REPEAT5 = ['계속 사겠다', '가끔 사겠다', '한두 번 더 사 보겠다', '거의 안 사겠다', '안 사겠다'];
+const RECO3 = ['추천하겠다', '잘 모르겠다', '추천하지 않겠다'];
+const PRICE5 = ['싸다', '싼 편이다', '적당하다', '비싼 편이다', '비싸다'];
+const COND = {food: '맛', beauty: '사용감과 효과', fashion: '착용감과 품질', living: '성능', appliance: '성능과 소음', etc: '품질'};
+const EXPHINT = {food: '예: 일반 그래놀라 바보다 단맛이 확실히 덜하고, 곡물 알갱이가 살아 있어 바삭하게 씹혀요. 카카오 아몬드는 다크초콜릿처럼 살짝 쌉쌀하고, 솔티 피넛은 짭짤하면서 고소해요.', beauty: '예: 젤 제형, 은은한 허브 향, 흡수가 빠르고 끈적임 없음', fashion: '예: 면 100%, 도톰한 두께, 정사이즈보다 살짝 큼', living: '예: 기존 주방세제보다 거품이 적고 헹굼이 빠름', appliance: '예: 500ml 생수병 3개 크기, 도서관 수준으로 조용함', digital: '예: 가입 후 30초 안에 첫 결과를 볼 수 있음, 광고 없음', etc: '예: 시제품을 써 본 사람들의 반응'};
+function defaultQs(cat){
+  if (cat === 'digital') return [
+    {id: 'q1', role: 'trial', type: 'mc', text: '이 서비스를 처음 알게 되면 설치하거나 가입해 써 보실 건가요?', options: TRIAL5D},
+    {id: 'q2', role: 'repeat', type: 'mc', text: '써 보니 기대만큼 편하다면, 제시된 요금을 내고 계속 쓰실 건가요?', options: ['이 가격에 계속 쓰겠다', '더 싸면 쓰겠다', '무료로만 쓰겠다', UNK]},
+    {id: 'q3', type: 'oe', text: '지금 같은 목적으로 쓰고 있는 서비스나 방법은 무엇인가요?'},
+    {id: 'q4', type: 'oe', text: '가입이나 결제를 망설이게 하는 점은 무엇인가요?'}];
+  const c = COND[cat] || '품질';
+  return [
+    {id: 'q1', role: 'trial', type: 'mc', text: '이 제품을 처음 보면 사 보실 건가요?', options: TRIAL5},
+    CONSUMABLE.includes(cat) ? {id: 'q2', role: 'repeat', type: 'mc', text: `${c}이(가) 기대만큼 괜찮다면 계속 사실 건가요?`.replace('맛이(가)', '맛이').replace('효과이(가)', '효과가').replace('품질이(가)', '품질이').replace('성능이(가)', '성능이').replace('소음이(가)', '소음이'), options: REPEAT5}
+      : {id: 'q2', role: 'repeat', type: 'mc', text: `써 보고 ${c}이(가) 기대만큼 괜찮다면 주변에 추천하시겠어요?`.replace('품질이(가)', '품질이').replace('성능이(가)', '성능이').replace('소음이(가)', '소음이'), options: RECO3},
+    {id: 'q3', role: 'price', type: 'mc', text: '제시된 가격은 어떻게 느껴지나요?', options: PRICE5},
+    {id: 'q4', type: 'oe', text: '이 제품에서 가장 끌리는 점은 무엇인가요?'},
+    {id: 'q5', type: 'oe', text: '구매를 망설이게 하는 점이 있다면 무엇인가요?'}];
+}
+const cloneQs = cat => JSON.parse(JSON.stringify(defaultQs(cat)));
+const tone = (opt, opts) => { if (opt === UNK) return 'unk'; const i = opts.filter(o => o !== UNK).indexOf(opt); const m = opts.filter(o => o !== UNK).length; return i === 0 ? 'pos' : i === m - 1 ? 'neg' : m >= 5 && i === 1 ? 'pos2' : m >= 5 && i === m - 2 ? 'neg2' : 'neu'; };
+const COL = {pos: 'var(--pos)', pos2: 'color-mix(in srgb, var(--pos) 50%, var(--bg))', neu: 'var(--neu)', neg2: 'color-mix(in srgb, var(--neg) 50%, var(--bg))', neg: 'var(--neg)', unk: 'var(--unk)'};
+
+/* ---------- 프롬프트 ---------- */
+function profileText(pp, cat){
+  const L = [`- 기본: ${pp.ag}세 ${pp.sx === '남자' ? '남성' : '여성'}, ${pp.rg}, ${pp.sg}${pp.sg === '직장인·자영업' ? '(' + pp.oc + ')' : ''}, ${pp.ft}, ${pp.ht}`, `- 생활: ${pp.p}`, `- 취미·관심사: ${String(pp.hb).replace(/[\[\]']/g, '')}`];
+  if (cat === 'food' && pp.cu) L.push(`- 식생활: ${pp.cu}`);
+  pp.attrs.forEach(x => L.push(`- ${x.k}: ${x.v}`));
+  return L.join('\n');
+}
+function buildPrompt(pp, run){
+  const P = run.product, qs = run.questions;
+  const qtxt = qs.map(q => q.type === 'mc' ? `${q.id}. (객관식) ${q.text}\n   선택지: ${q.options.join(' | ')}` : `${q.id}. (주관식) ${q.text}`).join('\n');
+  const fmt = qs.map(q => q.type === 'mc' ? `${q.id} || 선택지 중 하나를 글자 그대로 || 이유 1~2문장` : `${q.id} || 답 1~2문장`).join('\n');
+  return `당신은 아래 프로필의 한국 소비자 "${pp.nm}" 씨입니다. 이 사람으로서 신제품 사전 설문에 응답하세요.
+
+[프로필]
+${profileText(pp, run.cat)}
+
+[제품]
+- 이름: ${P.name}
+- 카테고리: ${CATS[run.cat]}
+- 가격: ${P.price || '제시되지 않음'}
+- 주요 특징: ${P.desc}${P.intro ? `\n- 판매 페이지 소개 문구: ${P.intro.h}. ${P.intro.p} (${P.intro.pts.join(' / ')})` : ''}${P.features ? `\n- 추가 특징: ${P.features}` : ''}${P.exp ? `\n- 만든 사람이 전한 체험 후기: ${P.exp}\n  (비슷한 제품을 써 본 사람에게 들은 정도로 참고하세요. 만든 사람의 말이라 과장이 있을 수 있습니다.)` : ''}
+
+[응답 원칙]
+1. 이 사람의 예산, 가치관, 쓰는 쇼핑 채널, 가족과 생활에 비추어 현실적으로 답하세요. 결과를 어느 쪽으로도 맞추려 하지 마세요. 5단계 구매 의향 질문에서 '사 보겠다'는 끌려서 살 생각이 드는 것, '사 볼 것 같다'는 관심은 있지만 비교해 보고 정하겠다는 것, '잘 모르겠다'는 마음이 어느 쪽으로도 기울지 않은 것, '안 살 것 같다'는 크게 필요하지 않은 것, '안 사겠다'는 이 사람에게 맞지 않는 것입니다. 이 설명의 표현을 이유에 그대로 옮기지 말고, 이 사람의 상황에서 나온 말로 이유를 쓰세요. 가격은 예산 대비로만 보지 말고, 이 사람이 평소 사는 비슷한 제품의 가격과 비교해 판단하세요.
+2. 선택지는 질문마다 주어진 것 중에서만 고르세요. 신제품은 원래 후기가 적습니다. '후기가 없다', '써 봐야 안다'는 이유만으로 고민이나 "${UNK}"를 고르지 말고, 제품 설명과 체험 후기를 근거로 판단하세요. 그래도 판단에 꼭 필요한 정보(맛, 사용감, 성분 등)가 설명에 전혀 없을 때만 "${UNK}"를 고르고, 이유에 무엇을 더 알아야 하는지 쓰세요. 다만 '~가 괜찮다면'처럼 조건이 붙은 질문은 그 조건이 이미 충족됐다고 가정하고 나머지 요인(가격, 양, 필요성, 습관)으로 판단하세요.
+3. 광고 문구처럼 말하지 말고 이 사람의 평소 말투로 짧게 쓰세요. 프로필의 구체적인 생활(예산, 쓰는 앱, 가족, 취미)을 이유에 자연스럽게 녹이세요.
+4. 프로필에 없는 사실을 지어내지 마세요. 선택지 중 '기타'를 고르면 이유 칸에 구체적인 상황이나 답을 쓰세요.
+5. 돈 판단 기준: '본인이 쓰는 돈'은 이 사람이 한 달에 외식·옷·여가·취미 등에 실제로 쓸 수 있는 몫입니다. ${HOUSEHOLD.includes(run.cat) ? (run.cat === 'appliance' ? "가전은 한 번 사서 몇 년을 쓰는 물건입니다. 월 가정용품비 같은 한 달 예산과 가격을 그대로 비교하지 말고, 이 사람이 실제로 쓸 수 있는 돈과 얼마나 오래, 자주 쓸지를 함께 따져 보세요. " : "") + (run.target && run.target.house === '1인 가구' ? "혼자 사는 사람이므로 본인이 쓰는 돈이 곧 살림 예산입니다." : "이 제품은 가족이 함께 쓰는 물건이므로 가구 예산과 가족의 필요도 함께 고려하세요. 다만 가구 지출 대부분은 주거·식비·교육비로 이미 나가는 돈입니다.") : "이 제품은 본인이 쓰는 물건이므로 '본인이 쓰는 돈'과 가격 민감도를 기준으로 판단하세요. 가족 전체의 생활비가 크다고 해서 개인 지출 여유가 큰 것은 아닙니다."}
+
+[설문]
+${qtxt}
+
+[출력]
+아래 형식 그대로, 한 줄에 하나씩 쓰세요. 칸은 || 로 나눕니다. 머리말, 설명, 코드 블록 없이 이 줄들만 쓰세요.
+${fmt}
+인상 || 제품 첫인상 한 문장
+장벽 || 가장 큰 구매 장벽을 짧은 구절로 (없으면 없음)
+필요정보 || 사기로 결정하려면 더 알아야 할 것 짧은 구절로 (없으면 없음)`;
+}
+const parseJSON = t => { const m = String(t || '').replace(/```(json)?/g, '').match(/\{[\s\S]*\}/); if (!m) throw new Error('no json'); return JSON.parse(m[0]); };
+function parseLines(t, qs){
+  const rows = {};
+  String(t || '').split(/\r?\n/).forEach(line => {
+    const L = line.replace(/^[\s\-*•>`]+/, '').trim(); if (!L) return;
+    const parts = L.split(/\s*(?:\|\||｜｜|\|)\s*/);
+    if (parts.length < 2) return;
+    const key = parts[0].replace(/[.:)\]]+$/, '').trim().toLowerCase();
+    rows[key] = parts.slice(1);
+  });
+  const answers = qs.map(q => {
+    const p = rows[q.id.toLowerCase()];
+    if (!p) return {id: q.id};
+    return q.type === 'mc' ? {id: q.id, choice: p[0], reason: p.slice(1).join(' ')} : {id: q.id, text: p.join(' ')};
+  });
+  const firstMc = qs.find(q => q.type === 'mc');
+  if (firstMc && !rows[firstMc.id.toLowerCase()]) throw new Error('parse');
+  if (!firstMc && !answers.some(a => a.text)) throw new Error('parse');
+  return {answers, impression: (rows['인상'] || []).join(' '), barrier: (rows['장벽'] || []).join(' '), need: (rows['필요정보'] || rows['필요 정보'] || []).join(' ')};
+}
+function normChoice(c, opts){
+  c = String(c || '').trim();
+  if (opts.includes(c)) return c;
+  const hit = opts.find(o => c.includes(o) || o.includes(c));
+  if (hit) return hit;
+  if (!opts.includes(UNK)) { const mid = opts.find(o => /모르/.test(o)) || opts[Math.floor(opts.length / 2)]; return mid; }
+  if (/판단|모르/.test(c)) return UNK;
+  return UNK;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ERRTXT = {timeout: '응답이 너무 오래 걸림', rate_limited: '요청이 몰려 잠시 거절됨', not_granted: 'Claude 사용 권한 없음', parse: '응답 형식 오류', truncated: '응답이 길어 잘림'};
+// 응답 하나가 멈춰도 전체가 서지 않게: 정해진 시간이 지나면 포기하고 다음으로 넘어간다
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({code: 'timeout'}), ms))]);
+const setWait = msg => { const el = document.getElementById('waitnote'); if (el) el.textContent = msg; };
+async function ask(prompt, tier, parse){
+  let last = {code: 'unknown'}, tos = 0;
+  const TO = parse ? 90000 : 180000;
+  for (let i = 0; i < 5; i++) {
+    try {
+      if (!parse && typeof SAMPLE.json === 'function' && i < 2) { try { const r = await withTimeout(SAMPLE.json(prompt, {modelTier: tier}), TO); setWait(''); return r; } catch (e) { if (e && (e.code === 'not_granted' || e.code === 'rate_limited' || e.code === 'timeout')) throw e; } }
+      const res = await withTimeout(SAMPLE(i > 0 && last.code === 'truncated' ? prompt + '\n\n이유는 각각 한 문장으로 아주 짧게 쓰세요.' : prompt, {modelTier: tier}), TO);
+      setWait('');
+      try { return (parse || parseJSON)(res.text); }
+      catch (e) { last = {code: res.truncated ? 'truncated' : 'parse'}; }
+    } catch (e) {
+      last = {code: (e && e.code) || 'unknown', message: (e && e.message) || (typeof e === 'string' ? e : '')};
+      if (last.code === 'not_granted') throw last;
+      if (last.code === 'timeout') { if (++tos >= 2) throw last; setWait('응답이 늦어 다시 묻는 중이에요.'); continue; }
+      if (last.code === 'rate_limited') { const w = 2000 * 2 ** i; setWait(`요청이 몰려 잠시 기다리는 중이에요. ${Math.round(w / 1000)}초 뒤 다시 물어요. 사용량이 많으면 시간을 두고 다시 시도하거나 인원을 줄여 주세요.`); await sleep(w); continue; }
+    }
+    await sleep(600);
+  }
+  throw last;
+}
+
+/* ---------- 실행 ---------- */
+async function runSurvey(run){
+  CUR = run.id; location.hash = '#run'; renderRun();
+  let todo = run.personas.filter(pp => !run.responses[pp.id] || run.responses[pp.id].error);
+  todo.forEach(pp => { delete run.responses[pp.id]; });
+  let i = 0;
+  const worker = async () => {
+    while (i < todo.length && !run.error) {
+      const pp = todo[i++];
+      try {
+        const out = await ask(buildPrompt(pp, run), 'quick', t => parseLines(t, run.questions));
+        const ans = {};
+        run.questions.forEach(q => {
+          const a = (out.answers || []).find(x => x.id === q.id) || {};
+          ans[q.id] = q.type === 'mc' ? {choice: normChoice(a.choice, q.options), reason: a.reason || ''} : {text: a.text || ''};
+        });
+        run.responses[pp.id] = {ans, impression: out.impression || '', barrier: out.barrier || '', need: out.need || ''};
+      } catch (e) {
+        if (e && e.code === 'not_granted') { run.error = 'Claude 사용 권한이 없어 응답을 받지 못했어요. 접속 코드가 들어간 링크로 다시 열어 주세요.'; break; }
+        run.responses[pp.id] = {error: true, code: (e && e.code) || 'unknown', msg: String((e && e.message) || '').slice(0, 120)};
+      }
+      saveRun(run); updateCard(run, pp);
+    }
+  };
+  await Promise.all([worker(), worker()]);
+  // 실패한 사람은 잠시 쉬었다가 한 번 더 묻는다
+  const failed = run.personas.filter(pp => run.responses[pp.id] && run.responses[pp.id].error);
+  if (failed.length && !run.error) {
+    await sleep(5000);
+    failed.forEach(pp => { delete run.responses[pp.id]; updateCard(run, pp); });
+    todo = failed; i = 0;
+    await Promise.all([worker(), worker()]);
+  }
+  if (location.hash === '#run' && CUR === run.id) renderRun();
+  if (!run.error) await summarize(run);
+  run.status = 'done'; saveRun(run);
+  if (location.hash === '#run' && CUR === run.id) location.hash = '#report';
+}
+function tally(run, q){
+  const c = {}; q.options.forEach(o => { c[o] = 0; });
+  run.personas.forEach(pp => { const r = run.responses[pp.id]; if (r && r.ans && r.ans[q.id]) c[r.ans[q.id].choice] = (c[r.ans[q.id].choice] || 0) + 1; });
+  return c;
+}
+function flags(run){
+  const F = [];
+  run.questions.filter(q => q.type === 'mc').forEach(q => {
+    const c = tally(run, q), n = Object.values(c).reduce((a, b) => a + b, 0) || 1;
+    if (c[UNK] / n >= .3) F.push({q: q.id, t: `'${UNK}'가 ${Math.round(c[UNK] / n * 100)}%예요. 제품 정보가 부족하거나 질문이 모호할 수 있어요.`});
+    const top = Math.max(...Object.values(c));
+    if (top / n >= .8) F.push({q: q.id, t: `한 선택지에 ${Math.round(top / n * 100)}%가 몰렸어요. 유도하는 질문이거나 AI의 호의 편향일 수 있어요.`});
+  });
+  return F;
+}
+async function summarize(run){
+  const lines = run.personas.map((pp, k) => {
+    const r = run.responses[pp.id]; if (!r || !r.ans) return '';
+    const parts = run.questions.map(q => q.type === 'mc' ? `${q.id}=${r.ans[q.id].choice}(${r.ans[q.id].reason})` : `${q.id}=${r.ans[q.id].text}`);
+    const hz = (pp.attrs || []).find(a => a.k === '건강 관심');
+    return `[R${k + 1}] ${pp.ag}세 ${pp.sx === '남자' ? '남' : '여'}, ${pp.sg}${hz ? ', 건강 관심 ' + hz.v : ''}: ${parts.join(' / ')} / 장벽=${r.barrier} / 필요정보=${r.need}`;
+  }).filter(Boolean).join('\n').slice(0, 60000);
+  const counts = run.questions.filter(q => q.type === 'mc').map(q => `${q.id} ${q.text}: ` + Object.entries(tally(run, q)).map(([k, v]) => `${k} ${v}명`).join(', ')).join('\n');
+  const tq = run.questions.find(q => q.role === 'trial') || run.questions.find(q => q.type === 'mc');
+  const yesOpt = tq ? (tq.options.length >= 5 ? tq.options.slice(0, 2) : [tq.options[0]]).join("' 또는 '") : '';
+  const hasH = run.cat === 'food' && run.personas.some(pp => (pp.attrs || []).some(a => a.k === '건강 관심'));
+  const prompt = `당신은 초기 창업자를 돕는 시장조사 분석가입니다. 아래는 AI 가상 페르소나 ${run.personas.length}명이 신제품 "${run.product.name}"(${CATS[run.cat]}, ${run.product.price || '가격 미제시'})에 응답한 결과입니다. 각 줄 맨 앞 [ ] 안이 응답자 번호(R1, R2 …)입니다. 가상 응답이므로 단정하지 말고 실제 조사에서 확인할 가설로 정리하세요.
+
+[객관식 집계]
+${counts}
+
+[개별 응답]
+${lines}
+
+[할 일]
+첫 문항(${tq ? tq.id : 'q1'})에서 '${yesOpt}'를 고른 사람을 '사겠다' 그룹, 나머지를 '망설임' 그룹으로 나눕니다.
+- yes: '사겠다' 그룹이 사려는 이유를 주제로 묶어 많은 순으로 최대 3개. ids에는 '사겠다' 그룹 응답자만 넣으세요.
+- no: '망설임' 그룹이 망설이거나 안 사려는 이유를 주제로 묶어 많은 순으로 최대 3개. ids에는 '망설임' 그룹 응답자만 넣으세요. 단, '맛을 모름', '후기가 없음', '먹어 봐야 앎'처럼 어떤 신제품에나 나오는 반응은 no에 넣지 말고 generic 하나로 따로 모으세요.
+- 주제 이름은 응답자 말투에 가까운 18자 이내 구절로 쓰세요 (예: '간식 하나에 2,500원은 부담돼요').
+- insights: 창업자가 바로 이해하고 써먹을 수 있는 발견 3개. 가장 의미 있는 것(차이가 크고 판매 전략을 바꿀 만한 것)부터 순서대로 쓰세요. 연령, 직업${hasH ? ', 건강 관심(프로필의 건강 관심 항목)' : ''}, 다른 객관식 답에 따라 구매 의사가 어떻게 달라지는지를 보세요.
+  각 발견은 h(결론 한 줄, 25자 이내, 무엇을 뜻하는지가 드러나게)와 d(근거 숫자를 담은 한 문장)로 쓰세요. 예: h '가격이 적당하다고 느끼면 대부분 관심을 보여요', d '적당하다는 15명 중 14명이 사거나 고민했지만, 비싸다는 15명 중에는 아무도 사지 않았어요.'
+- fixes: 제품이나 판매 방식 개선점 3개. 영향받는 사람이 많은 것부터 쓰세요. 각 개선점은 행동 하나만 담고, h(무엇을 어떻게 바꿀지 구체적인 한 줄, 30자 이내)와 d(왜 그래야 하는지 한 문장)로 쓰세요. '메시지를 좁히세요'처럼 추상적인 말이나 'A 또는 B'처럼 선택지를 섞지 마세요. 근거가 된 주제 이름을 from에, 그 주제의 인원을 n에 적으세요.
+- 공통 규칙: q1, R3 같은 질문 번호나 응답자 번호를 문장에 쓰지 말고 질문 내용을 쉬운 말로 쓰세요. '가설입니다', '확인이 필요합니다' 같은 꼬리말은 붙이지 마세요(가상 응답이라는 안내는 화면에 따로 있어요). 해요체로 쓰세요.
+
+[출력] JSON 하나만. 문자열 안에서는 큰따옴표 대신 작은따옴표를 쓰세요.
+{"headline":"핵심 결론 한 문장, 40자 이내(숫자 포함)","yes":[{"label":"주제","ids":["R1","R5"]}],"no":[{"label":"주제","ids":["R2"]}],"generic":{"label":"주제","ids":["R3"]},"insights":[{"h":"결론 한 줄","d":"근거 숫자 한 문장"}],"fixes":[{"h":"행동 한 줄","d":"이유 한 문장","from":"근거 주제 이름","n":3}]}`;
+  try {
+    const out = await ask(prompt, 'default');
+    const toId = x => { const m = String(x).match(/\d+/); const pp = m && run.personas.at(Number(m[0]) - 1); return pp ? pp.id : null; };
+    ['yes', 'no'].forEach(k => { out[k] = (Array.isArray(out[k]) ? out[k] : []).map(t => ({label: t.label, ids: (t.ids || []).map(toId).filter(Boolean)})); });
+    out.generic = out.generic && out.generic.label ? {label: out.generic.label, ids: (out.generic.ids || []).map(toId).filter(Boolean)} : null;
+    run.summary = out; run.summaryError = false;
+  } catch (e) { run.summary = null; run.summaryError = true; }
+}
+
+
+/* ---------- 화면 공통 ---------- */
+const ROLE_TITLE = {trial: '처음 보면 사 볼까?', price: '가격은 어떤가?'};
+const REP_TITLE = {food: '맛이 괜찮다면?', beauty: '사용감과 효과가 괜찮다면?', fashion: '착용감과 품질이 괜찮다면?', living: '성능이 괜찮다면?', appliance: '성능과 소음이 괜찮다면?', digital: '써 보니 괜찮다면?', etc: '품질이 괜찮다면?'};
+const qTitle = (run, q) => q.role === 'repeat' ? (REP_TITLE[run.cat] || '괜찮다면?') : (ROLE_TITLE[q.role] || q.text);
+const okPeople = run => run.personas.filter(pp => run.responses[pp.id] && run.responses[pp.id].ans);
+// 표준직업분류의 '그 외 ○○ 종사원' 같은 이름을 화면에서만 읽기 쉽게 바꾼다 (AI에게는 원래 이름 그대로 전달)
+const jobName = oc => String(oc || '').replace(/^그 외 /, '').replace(/ 관련 단순 종사원$| 단순 종사원$/, ' 단순직').replace(/ 관련 기능 종사원$| 기능 종사원$/, ' 기능직').replace(/ 관련 서비스 종사원$| 서비스 종사원$/, ' 서비스직').replace(/ 관련 종사원$/, ' 관련직').replace(/ 종사원$/, '직').replace(/^기능 관련직$/, '기능직');
+const who = pp => `${pp.ag}세 · ${pp.sx === '남자' ? '남' : '여'} · ${pp.sg === '직장인·자영업' ? jobName(pp.oc) : pp.sg}`;
+const targetText = t => `${t.ageMin}~${t.ageMax}세 · ${t.sex === '전체' ? '남녀' : t.sex}${t.seg === '전체' ? '' : ' · ' + t.seg}${t.house === '전체' ? '' : ' · ' + t.house} · ${t.region}`;
+function themeRows(run, list){
+  const ids = new Set(okPeople(run).map(pp => pp.id));
+  return (list || []).map(t => ({label: t.label, ids: [...new Set(t.ids || [])].filter(id => ids.has(id))})).filter(t => t.ids.length).sort((a, b) => b.ids.length - a.ids.length);
+}
+function donut(c, opts, ci = 0){
+  const n = Object.values(c).reduce((a, b) => a + b, 0) || 1, R = 58, C = 2 * Math.PI * R; let off = 0;
+  const segs = opts.map(o => { const f = (c[o] || 0) / n; const len = Math.max(f * C - (f < 1 ? 2 : 0), 0); const el = f ? `<circle r="${R}" cx="80" cy="80" fill="none" stroke="${COL[tone(o, opts)]}" stroke-width="22" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off * C}" transform="rotate(-90 80 80)"><title>${esc(o)} ${c[o]}명</title></circle>` : ''; off += f; return el; }).join('');
+  const p = Math.round((c[opts[ci]] || 0) / n * 100);
+  return `<svg viewBox="0 0 160 160" role="img" aria-label="${esc(opts[ci])} ${p}%"><circle r="${R}" cx="80" cy="80" fill="none" stroke="var(--soft)" stroke-width="22"/>${segs}<text x="80" y="84" text-anchor="middle" font-size="32" font-weight="700" fill="var(--ink)">${p}%</text><text x="80" y="106" text-anchor="middle" font-size="12.5" fill="var(--sub)">${esc(opts[ci])}</text></svg>`;
+}
+const legend = opts => `<div class="legend">${opts.map((o, i) => `<span style="--c0:${COL[['pos', 'neu', 'neg', 'unk'].at(Math.min(i, 3))]}">${['긍정', '보통', '부정', '판단 불가'].at(Math.min(i, 3))}</span>`).join('')}</div>`;
+function stacked(c, opts){
+  const n = Object.values(c).reduce((a, b) => a + b, 0) || 1;
+  return `<div style="display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--soft)">${opts.map(o => c[o] ? `<i style="width:${c[o] / n * 100}%;background:${COL[tone(o, opts)]}" title="${esc(o)} ${c[o]}명"></i>` : '').join('')}</div><p class="faint" style="margin:6px 0 0">${opts.map(o => `${esc(o)} ${c[o] || 0}`).join(' · ')}</p>`;
+}
+
+/* ---------- 홈 ---------- */
+const AV_BG = ['#e9e6ff', '#ffe7dc', '#dff3ea', '#e2eefc', '#f7ecd6', '#f1e4f4'];
+const AV_SHIRT = ['#3d34c9', '#e5603f', '#2f7d55', '#3a6fb0', '#a86a00', '#8a4fa3'];
+const AV_SKIN = ['#f3d2b8', '#e8bf9c', '#f6dcc6', '#d9a983'];
+const AV_HAIR = ['#2b2522', '#3b2e2a', '#4a3528', '#1f1d22'];
+function face(i){
+  const k = (i * 7 + 3) % 6, ink = '#3a2c2a';
+  const brows = k === 4 ? `<path d="M48.5 51.5 Q52 49.5 55.5 51" /><path d="M64.5 50 Q68 48 71.5 50.5" />` : `<path d="M48.5 51.5 Q52 50 55.5 51.5" /><path d="M64.5 51.5 Q68 50 71.5 51.5" />`;
+  const eyes = k === 1 ? `<path d="M49.5 58.5 Q52 55.5 54.5 58.5" /><path d="M65.5 58.5 Q68 55.5 70.5 58.5" />` : `<ellipse cx="52" cy="57.5" rx="2" ry="2.4" fill="${ink}" stroke="none"/><ellipse cx="68" cy="57.5" rx="2" ry="2.4" fill="${ink}" stroke="none"/>`;
+  const mouth = [`<path d="M54.5 65.5 Q60 70.5 65.5 65.5" />`,
+    `<path d="M54 64.5 Q60 72.5 66 64.5 Z" fill="${ink}"/>`,
+    `<path d="M56 66 Q60 69 64 66" />`,
+    `<path d="M56.5 66.8 L63.5 66.8" />`,
+    `<path d="M56 67 Q60 65 64 67.5" />`,
+    `<path d="M54.5 65.5 Q60 71 65.5 65.5" />`][k];
+  return `<g fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${brows}${eyes}<path d="M60 59.5 Q61.5 62 59.5 62.5" stroke-width="1.2" opacity=".55"/>${mouth}</g>
+    <circle cx="46.5" cy="63.5" r="3.2" fill="#f2797b" opacity=".28"/><circle cx="73.5" cy="63.5" r="3.2" fill="#f2797b" opacity=".28"/>`;
+}
+function avatar(i, female){
+  const bg = AV_BG.at(i % 6), sh = AV_SHIRT.at(i % 6), sk = AV_SKIN.at(i % 4), hr = AV_HAIR.at((i * 3) % 4), cid = 'av' + i;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="${cid}"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+    <g clip-path="url(#${cid})"><circle cx="60" cy="60" r="60" fill="${bg}"/>
+    ${female ? `<path d="M35 60 Q35 28 60 28 Q85 28 85 60 L87 92 Q60 100 33 92 Z" fill="${hr}"/>` : ''}
+    <path d="M14 124 Q16 90 60 87 Q104 90 106 124 Z" fill="${sh}"/>
+    <rect x="52" y="70" width="16" height="20" rx="7" fill="${sk}" style="filter:brightness(.94)"/>
+    <circle cx="60" cy="56" r="20" fill="${sk}"/>
+    ${face(i)}
+    ${female ? `<path d="M39 58 Q40 33 60 33 Q80 33 81 58 Q73 43 57 45 Q46 47 39 58 Z" fill="${hr}"/>` : `<path d="M39 55 Q39 31 60 31 Q81 31 81 55 Q75 42 60 42 Q45 42 39 55 Z" fill="${hr}"/>`}</g></svg>`;
+}
+function personaStrip(){
+  const S = SAMPLE_RUN; if (!S) return '';
+  const A = (pp, k) => (pp.attrs.find(a => a.k === k) || {}).v || '';
+  const used = {};
+  const items = S.personas.map((pp, i) => {
+    const money = A(pp, '본인이 쓰는 돈'), m = money.match(/(\d+)만 원/), stu = /용돈/.test(money);
+    const ch = A(pp, '쇼핑 채널'), val = A(pp, '중시 가치'), inn = A(pp, '신제품 수용'), app = A(pp, '주 쇼핑앱');
+    const cands = [/혁신자|초기 수용자/.test(inn) && '신제품을 먼저 써 봄', /SNS/.test(ch) && 'SNS에서 발견', /중고/.test(ch) && '중고거래 자주', /해외직구/.test(ch) && '해외직구 이용', /라이브/.test(ch) && '라이브커머스', /오프라인/.test(ch) && '매장에서 직접 구매',
+      val && val.split(',')[0].replace('가격 적정성', '가성비').replace('구매 편리함', '편리함').replace('브랜드 이미지', '브랜드') + ' 중시', app && app.split(/[·\s]/)[0] + ' 애용', /후기 다수|지체자/.test(inn) && '검증된 것만 삼'].filter(Boolean);
+    const t2 = cands.find(c => (used[c] || 0) < 2) || cands[0]; used[t2] = (used[t2] || 0) + 1;
+    const job = pp.sg === '직장인·자영업' ? jobName(pp.oc) : pp.sg === '대학생·취업준비생' ? '대학생' : pp.sg === '무직·구직' ? '구직 중' : pp.sg;
+    return `<div class="pp">${avatar(i, pp.sx === '여자')}<b>${esc(pp.nm)}</b><span class="pj">${pp.ag}세 · ${esc(job)}</span><span class="pt">${m ? `<i>${stu ? '용돈 ' : '월 '}${m[1]}만 원</i>` : ''}<i>${esc(t2)}</i></span></div>`;
+  }).join('');
+  return `<div class="marquee" aria-label="샘플 리포트에 응답한 페르소나 ${S.personas.length}명"><div class="track">${items}<div class="dup" aria-hidden="true">${items}</div></div></div>
+  <p class="faint" style="text-align:center;margin:14px 0 0">샘플 리포트에 실제로 응답한 페르소나 ${S.personas.length}명이에요. 예산과 소비 습관은 국가통계에서 가져왔어요. <a href="#sample">응답 보기</a></p>`;
+}
+function vennSVG(){
+  return `<svg class="venn" viewBox="0 0 640 330" role="img" aria-label="한국 소비자 데이터와 초기 창업자 대상의 교집합에 PreSona가 있어요">
+    <defs><clipPath id="vl"><circle cx="240" cy="165" r="150"/></clipPath></defs>
+    <circle cx="240" cy="165" r="150" fill="var(--pri)" fill-opacity=".09" stroke="var(--pri)" stroke-opacity=".35"/>
+    <circle cx="400" cy="165" r="150" fill="var(--neg)" fill-opacity=".08" stroke="var(--neg)" stroke-opacity=".35"/>
+    <circle cx="400" cy="165" r="150" fill="var(--pri)" clip-path="url(#vl)"/>
+    <text x="150" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">한국 소비자</text>
+    <text x="150" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">데이터</text>
+    <text x="150" y="200" text-anchor="middle" font-size="13.5" fill="var(--sub)">국내 기업용 AI 리서치</text>
+    <text x="150" y="220" text-anchor="middle" font-size="13.5" fill="var(--sub)">오픈서베이·더서베이 등</text>
+    <text x="490" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">작은 팀도</text>
+    <text x="490" y="166" text-anchor="middle" font-size="21" font-weight="700" fill="var(--ink)">바로 사용</text>
+    <text x="490" y="200" text-anchor="middle" font-size="13.5" fill="var(--sub)">해외 AI 리서치</text>
+    <text x="490" y="220" text-anchor="middle" font-size="13.5" fill="var(--sub)">Synthetic Users 등</text>
+    <text x="320" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">PreSona</text>
+    <text x="320" y="184" text-anchor="middle" font-size="12.5" fill="#fff" fill-opacity=".9">둘 다 해당</text></svg>`;
+}
+function renderHome(){
+  view.innerHTML = `
+  <section class="hero">
+    <div>
+      <h1>실제 고객을 만나기 전,<br>AI 가상 고객에게 먼저 물어보세요</h1>
+      <p class="lead">국가통계로 만든 한국 소비자 페르소나들이 설문에 응답해요.<br>수백만 원의 설문 예산과 몇 주간의 대기 없이, 출시 전 제품 가설을 빠르게 검증하세요.</p>
+      <div class="row" style="margin-top:24px"><a class="btn pri" href="#new">무료로 시작하기</a><a class="btn" href="#sample">샘플 리포트 보기</a></div>
+      <p class="faint" style="margin-top:12px">베타 기간 무료 · 가입 없이 바로 사용</p>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:8px;border-top:0">${personaStrip()}</section>
+  <section class="sec"><h2 style="margin-bottom:24px">진행 방법</h2>
+    <div class="steps3">
+      <div><h3>제품과 설문을 입력하세요</h3><p class="muted">제품의 특징·가격·혜택과 조사 목적, 객관식·주관식 설문 문항 등을 등록해요.</p></div>
+      <div><h3>가상 소비자가 응답해요</h3><p class="muted">타깃을 설정하면 조건에 맞는 AI 페르소나가 각자의 예산, 소비 습관, 생활에 비추어 근거와 함께 답해요.</p></div>
+      <div><h3>요약 리포트를 받아요</h3><p class="muted">구매 의향, 걸림돌, 출시 전에 준비해야 할 정보를 한 장으로 정리해드려요. 응답 원본도 확인할 수 있어요.</p></div>
+    </div></section>
+  <section class="sec"><h2 style="margin-bottom:24px">신뢰할 수 있는 이유</h2>
+    <div class="trust">
+      <div><h3>국가통계로 만든 사람이에요</h3><p class="muted">NVIDIA가 KOSIS 등 국가통계로 만든 한국인 페르소나에, 가계동향조사·소비생활지표 등 공식 통계로 소비 성향을 더해요.</p></div>
+      <div><h3>각자의 예산 안에서 판단해요</h3><p class="muted">가구 소득이 아니라 본인이 실제로 쓸 수 있는 돈을 기준으로 답해요. 학생은 용돈을 기준으로 해요.</p></div>
+      <div><h3>모르면 모른다고 답해요</h3><p class="muted">설명만으로 판단할 수 없으면 '판단 불가'를 고르고, 무엇을 더 알아야 하는지 알려줘요.</p></div>
+    </div>
+    <p style="margin-top:20px"><a href="#method">데이터와 방법 자세히 보기</a></p></section>
+  <section class="sec"><h2 style="margin-bottom:24px">차별점</h2>
+    <div class="trust">
+      <div><h3>한국 소비자에 특화된 페르소나예요</h3><p class="muted">해외 AI 리서치는 해외 소비자를 기준으로 답해요. PreSona는 국가통계로 만든 한국인이 한국의 소득 수준과 쇼핑 습관에 맞춰 답해요.</p></div>
+      <div><h3>작은 팀도 바로 쓸 수 있어요</h3><p class="muted">국내 AI 리서치는 기업 단위 도입과 계약이 필요해요. PreSona는 가입 없이 바로 쓰고, 몇 분 안에 결과를 받아요.</p></div>
+      <div><h3>근거를 모두 공개해요</h3><p class="muted">다른 서비스는 페르소나를 어떤 자료로 만들었는지 잘 보여주지 않아요. PreSona는 속성마다 출처와 근거 등급을 공개해요.</p></div>
+    </div>
+    <details style="margin-top:20px"><summary class="more">다른 서비스와 자세히 비교</summary><div class="scroll" style="margin-top:10px"><table class="cmp-t">
+      <thead><tr><th></th><th class="us">PreSona</th><th>해외 AI 리서치<br><span class="faint">Synthetic Users 등</span></th><th>국내 기업용 AI 리서치<br><span class="faint">오픈서베이, 더서베이 등</span></th></tr></thead>
+      <tbody>
+        <tr><th>한국 소비자 반영</th><td class="us">국가통계로 만든 한국인 페르소나</td><td>해외 소비자 중심이라 한국 소비 습관 반영이 약해요</td><td>자체 조사 데이터로 한국 소비자를 잘 반영해요</td></tr>
+        <tr><th>주요 고객</th><td class="us">초기 창업자, 대학 창업팀</td><td>해외 기업과 스타트업</td><td>대기업·중견기업 마케팅팀</td></tr>
+        <tr><th>이용 방식</th><td class="us">가입 없이 바로, 몇 분 안에 결과</td><td>영어 화면 중심</td><td>기업 단위 도입·계약 중심</td></tr>
+        <tr><th>근거 공개</th><td class="us">속성마다 출처와 근거 등급 공개</td><td colspan="2" class="faint">페르소나를 어떤 자료로 만들었는지 속성 단위로는 보여주지 않는 경우가 많아요</td></tr>
+      </tbody></table></div></details></section>
+  <footer class="faint"><p style="margin:0 0 8px">PreSona의 결과는 가상 응답이에요. 실제 조사를 대체하지 않고, 실제 조사에서 확인할 가설을 빠르게 다듬는 데 써 주세요.</p>
+  데이터: NVIDIA Nemotron-Personas-Korea (CC BY 4.0), 국가데이터처 가계동향조사, 한국소비자원 한국의 소비생활지표, 한국농촌경제연구원 식품소비행태조사, 과학기술정보통신부 부가통신사업 실태조사</footer>`;
+}
+
+/* ---------- 데이터와 방법 ---------- */
+function renderMethod(){
+  const src = [['Nemotron-Personas-Korea', 'NVIDIA, 2026', '나이, 성별, 지역, 직업, 가구·주거 형태, 성격·취미 서술', 'A 기반'],
+    ['가계동향조사 2025', '국가데이터처', '연령·소득 분위별 지출, 본인이 쓰는 돈', 'A'],
+    ['한국의 소비생활지표 2025', '한국소비자원', '중시 가치, 온라인·SNS 쇼핑 이용, 분야별 망설이는 점', 'A'],
+    ['식품소비행태조사 2025', '한국농촌경제연구원', '식품 구입처, 온라인 식품 구매 기준', 'A'],
+    ['부가통신사업 실태조사 2025', '과학기술정보통신부', '주 이용 쇼핑앱, 구독 경험', 'A'],
+    ['대학생 용돈 조사 2024·2025', '알바몬', '대학생 월 용돈', 'B'],
+    ['혁신확산이론', 'Everett Rogers', '신제품 수용 성향 (연령 보정)', 'C']];
+  view.innerHTML = `<h1>데이터와 방법</h1><p class="lead">페르소나 한 명은 세 단계로 만들어져요. 모든 속성에는 출처와 근거 등급이 붙어요.</p>
+  <section class="sec"><ol class="todo" style="max-width:720px">
+    <li><div><b>인구통계 뼈대</b><br><span class="muted">국가통계로 합성된 한국인 페르소나 데이터에서 조건에 맞는 사람을 무작위로 뽑아요.</span></div></li>
+    <li><div><b>소비 성향 입히기</b><br><span class="muted">그 사람의 나이, 가구, 소득 수준에 맞춰 공식 통계의 분포에서 소비 속성을 확률적으로 정해요. 연결된 속성은 서로 어긋나지 않게 규칙으로 묶어요.</span></div></li>
+    <li><div><b>AI 응답</b><br><span class="muted">완성된 프로필을 가진 사람으로서 Claude가 설문에 답해요. 설명만으로 알 수 없으면 '판단 불가'를 골라요.</span></div></li></ol></section>
+  <section class="sec"><h2>근거 등급</h2><div class="scroll"><table><tbody>
+    <tr><td><i class="g A">A</i></td><td>국가승인통계·공공기관 조사의 수치를 그대로 분포로 사용</td></tr>
+    <tr><td><i class="g B">B</i></td><td>민간 기업·리서치사가 공개한 설문 결과</td></tr>
+    <tr><td><i class="g C">C</i></td><td>통계가 없어 이론이나 논리적 규칙으로 정한 값</td></tr></tbody></table></div></section>
+  <section class="sec"><h2>사용한 자료</h2><div class="scroll"><table><thead><tr><th>자료</th><th>발행</th><th>쓰는 곳</th><th>등급</th></tr></thead><tbody>
+    ${src.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div></section>
+  <section class="sec"><h2>돈은 이렇게 계산해요</h2><p class="muted" style="max-width:68ch">가계동향조사는 가구 단위 금액이라, 그대로 쓰면 4인 가구의 생활비가 한 사람의 여윳돈처럼 보여요. 그래서 통계청 균등화 방식처럼 가구 지출을 √가구원수로 나눠 1인 몫으로 바꾸고, 외식·옷·여가 같은 재량 지출만 모아 '본인이 쓰는 돈'으로 보여줘요. 대학생은 용돈 조사를 써요. 가족이 함께 쓰는 생활용품·가전일 때만 가구 금액을 함께 보여줘요.</p></section>
+  <section class="sec"><h2>한계</h2><ul class="muted" style="max-width:68ch;padding-left:20px">
+    <li>가상 응답이에요. 실제 구매율이 아니라 실제 조사에서 확인할 가설로 써 주세요.</li>
+    <li>AI 페르소나는 실제 사람보다 호의적으로 답하는 경향이 있어요.</li>
+    <li>통계 원자료에는 '대학생'이 따로 없어, 학력과 서술로 추정해요 (C).</li>
+    <li>연령별 쇼핑앱 점유율 같은 일부 자료는 전체 평균을 써요.</li></ul></section>`;
+}
+
+/* ---------- 새 리서치 (3단계) ---------- */
+const DEMO = {
+  granola: {cat: 'food', name: "저당 그래놀라 바 '오늘곡물'", price: '2,500원 (1개, 45g)', desc: '통귀리·현미·보리·퀴노아에 아몬드를 넣은 곡물 바. 설탕 대신 알룰로스를 써서 당류 2g, 단백질 10g, 식이섬유 5g. 1개 45g·180kcal, 인공감미료 무첨가. 맛은 카카오 아몬드와 솔티 피넛 2종이고 편의점에서 판매.', intro: {h: '당은 덜고, 든든함은 그대로', p: '통귀리·현미·보리·퀴노아를 꾹꾹 눌러 담은 곡물 바예요. 설탕 대신 알룰로스로 단맛을 내서, 오후 간식으로 먹어도 부담 없어요.', pts: ['당류 2g · 단백질 10g · 식이섬유 5g', '1개 45g, 180kcal · 인공감미료 무첨가', '카카오 아몬드와 솔티 피넛, 두 가지 맛을 편의점에서 만나요']}, exp: '일반 그래놀라 바보다 단맛이 확실히 덜하고, 곡물 알갱이가 살아 있어 바삭하게 씹힘. 카카오 아몬드는 다크초콜릿처럼 살짝 쌉쌀하고, 솔티 피넛은 짭짤하면서 고소함. 손바닥 길이 정도 크기로, 하나 먹으면 오후 내내 출출하지 않을 만큼 든든함.', purpose: '편의점에서 1,000원대 그래놀라 바 대신 2,500원짜리 저당·고단백 바를 고를지, 건강에 관심 있는 사람과 그렇지 않은 사람의 반응이 어떻게 다른지 확인', n: 30, img: 'assets/oneulgokmul.jpg', target: {ageMin: 19, ageMax: 59, sex: '전체', seg: '전체', house: '전체', region: '전국'}, useSampleQs: true},
+  dehum: {cat: 'appliance', name: "저소음 미니 제습기 '드라이핏'", price: '79,000원', desc: '원룸·옷장용 펠티어 방식 미니 제습기. 하루 최대 약 500ml, 물통 1L(가득 차면 자동 정지), 수면 모드 소음 28dB. 크기 17×12×28cm, 무게 1.2kg. USB-C 45W로 하루 8시간 쓰면 한 달 전기요금 1,000원대. 습도 표시, 무드등. 네이버 스마트스토어와 쿠팡에서 판매.', intro: {h: '자는 동안에도 조용히, 원룸 습기 끝', p: '침대 옆에 두고 켜 두기만 하세요. 속삭임 수준의 28dB 수면 모드로, 하룻밤 사이 방 안의 눅눅함을 잡아 줘요.', pts: ['하루 최대 500ml 제습, 물이 차면 알아서 멈춰요', '생수병 3개 크기라 옷장·책상 어디든 쏙', 'USB-C 전원으로 한 달 전기요금 1,000원대']}, exp: '7평 원룸 침대 옆에 켜 두고 자면 아침에 물통에 200ml 정도 차 있고, 습도가 68%에서 55%까지 내려감. 냉장고보다 조용하지만 아주 조용한 밤에는 바람 소리가 살짝 들림. 옷장에 넣어 두니 3일쯤 지나 꿉꿉한 냄새가 거의 사라짐. 실내에서 빨래를 말리는 날엔 물통이 금방 차서 하루 한 번은 비워야 함.', purpose: '원룸에 사는 1인 가구가 79,000원짜리 미니 제습기를 사 볼지, 이 가격을 적당하다고 느끼는지, 제습제 같은 저렴한 대안 대신 이 제품을 고를 이유가 있는지 확인', n: 30, img: 'assets/dryfit.jpg', target: {ageMin: 20, ageMax: 39, sex: '전체', seg: '전체', house: '1인 가구', region: '전국'}, qs: [
+    {id: 'q1', type: 'mc', text: '평소 집 안 습기 때문에 불편하신 적이 있나요?', options: ['거의 매일 있다', '자주 있다', '가끔 있다', '거의 없다', '전혀 없다']},
+    {id: 'q2', role: 'trial', type: 'mc', text: '온라인에서 이 제품을 보면 사 보실 건가요?', options: TRIAL5},
+    {id: 'q3', role: 'price', type: 'mc', text: '79,000원은 어떻게 느껴지나요?', options: PRICE5},
+    {id: 'q4', type: 'mc', plain: true, text: '습기 때문에 하나를 산다면 무엇을 고르시겠어요?', options: ['드라이핏 미니 제습기', '제습제(물먹는하마 등)', '20만 원대 대형 제습기', '아무것도 안 산다']},
+    {id: 'q5', type: 'mc', plain: true, text: '이 제품에서 가장 끌리는 점은 무엇인가요?', options: ['자면서 켜 둘 만큼 조용함(28dB)', '옷장·책상 어디든 두는 작은 크기', '한 달 1,000원대 전기요금', '물이 차면 알아서 멈춤', '기타', '끌리는 점 없음']},
+    {id: 'q6', type: 'oe', text: '어떤 점이 바뀌면 더 사고 싶어질까요?'}]}
+};
+let FORM = null;
+// 문항 편집 기록: 되돌리기(한 단계씩)와 취소(편집 시작 전으로)
+const qSnap = () => JSON.stringify({qs: FORM.questions, ed: FORM.qEdited});
+const qLoad = j => { const o = JSON.parse(j); FORM.questions = o.qs; FORM.qEdited = o.ed; FORM.qLast = j; };
+const qPush = () => { const h = FORM.qHist || (FORM.qHist = []); const prev = FORM.qLast || qSnap(); if (h[h.length - 1] !== prev) h.push(prev); if (h.length > 50) h.shift(); };
+const qMark = () => { FORM.qLast = qSnap(); };
+const blankForm = () => ({step: 1, cat: '', name: '', price: '', desc: '', features: '', purpose: '', exp: '', n: 20, questions: [], qEdited: false, editQ: false, target: {ageMin: 20, ageMax: 29, sex: '전체', seg: '전체', house: '전체', region: '전국'}});
+const opt = (vals, cur) => vals.map(v => `<option ${cur === v ? 'selected' : ''}>${v}</option>`).join('');
+function sideHTML(){
+  const f = FORM, pool = pickPeople(f.target, 0, 1).pool;
+  return `<dl>
+    <div><dt>제품</dt><dd>${esc(f.name || '아직 없음')}</dd></div>
+    <div><dt>카테고리</dt><dd>${esc(CATS[f.cat] || '-')}</dd></div>
+    <div><dt>만날 고객</dt><dd>${esc(targetText(f.target))}</dd></div>
+    <div><dt>조건에 맞는 후보</dt><dd><span class="pool">${pool.toLocaleString()}명</span><br><span class="faint">이 중 ${f.n}명을 무작위로 뽑아요</span></dd></div>
+    <div><dt>문항</dt><dd>${f.questions.length}개 · 예상 ${f.n <= 10 ? '1분' : f.n <= 20 ? '1~2분' : '2~3분'}</dd></div></dl>
+    ${pool < f.n ? '<p class="err">후보가 인원보다 적어요. 조건을 넓혀 주세요.</p>' : ''}`;
+}
+const poolWarn = () => { const p = pickPeople(FORM.target, 0, 1).pool; return p < FORM.n ? `조건에 맞는 후보가 ${p}명뿐이에요. 조건을 넓혀 주세요.` : ''; };
+const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
+function renderNew(){
+  if (!FORM) FORM = blankForm();
+  const f = FORM, t = f.target, st = f.step;
+  const ai = AI_STATE === 'off' ? '<p class="note" style="margin-bottom:20px">이 화면에서는 Claude를 부를 수 없어요. claude.ai에 로그인한 상태로 열어 주세요.</p>' : '';
+  const stepper = ['제품', '고객', '질문'].map((s, i) => `<span class="${st === i + 1 ? 'on' : st > i + 1 ? 'done' : ''}"><b>${st > i + 1 ? '✓' : i + 1}</b>${s}</span>`).join('<i></i>');
+  let body = '';
+  if (st === 1) body = `
+    <div class="spread" style="margin-bottom:20px"><h2 style="margin:0">어떤 제품인가요?</h2><div class="exbox"><div class="row"><span class="faint">예시</span><button class="chip" data-act="demo" data-v="granola">그래놀라 바</button><button class="chip" data-act="demo" data-v="dehum">미니 제습기</button></div><button class="btn text clr" data-act="clear">${f.clearAsk ? '모두 지울까요? 한 번 더 누르세요' : '↺ 초기화'}</button></div></div>
+    <div class="field"><label>카테고리</label><div class="chips">${Object.entries(CATS).map(([k, v]) => `<button class="chip ${f.cat === k ? 'on' : ''}" data-act="cat" data-v="${k}">${v}</button>`).join('')}</div>
+      ${f.cat === 'etc' ? '<p class="faint" style="margin:8px 0 0">기타는 분야 전용 속성 없이 공통 속성만 적용돼요.</p>' : ''}</div>
+    <div class="field"><label for="f-name">이름 <span class="req">*</span></label><input type="text" id="f-name" value="${esc(f.name)}" placeholder="예: 저당 그래놀라 바 '오늘곡물'"></div>
+    <div class="field"><label for="f-price">${f.cat === 'digital' ? '요금' : '가격'} <span class="req">*</span></label><input type="text" id="f-price" value="${esc(f.price)}" placeholder="${f.cat === 'digital' ? '예: 월 4,900원' : '예: 2,500원 (1개, 45g)'}"></div>
+    <div class="field"><label for="f-desc">주요 특징 <span class="req">*</span></label><textarea id="f-desc" rows="3" class="grow" placeholder="예: 통귀리·현미·보리·퀴노아에 아몬드를 넣은 곡물 바. 설탕 대신 알룰로스를 써서 당류 2g, 단백질 10g. 1개 45g·180kcal, 인공감미료 무첨가. 맛은 카카오 아몬드와 솔티 피넛 2종이고 편의점에서 판매해요.">${esc(f.desc)}</textarea><p class="faint" style="margin:6px 0 0">무엇인지, 성분·크기·판매처 같은 사실을 적어 주세요. 여기 없는 내용은 페르소나도 모른다고 답해요.</p></div>
+    <div class="field"><label for="f-purpose">조사 목적 <span class="faint" style="font-weight:400">(선택)</span></label><textarea id="f-purpose" rows="1" class="grow" placeholder="예: 2,500원에 사 볼지, 건강 관심층과 반응 차이가 있는지">${esc(f.purpose)}</textarea></div>
+    <div class="field"><label for="f-exp">체험 후기 <span class="faint" style="font-weight:400">(선택)</span></label><textarea id="f-exp" rows="3" class="grow" placeholder="${esc(EXPHINT[f.cat] || '')}">${esc(f.exp)}</textarea><p class="faint" style="margin:6px 0 0">직접 써 보거나 먹어 본 느낌을 구체적으로 적으면 '써 봐야 알겠다'는 답이 줄어요.</p></div>`;
+  if (st === 2) body = `
+    <h2 style="margin-bottom:20px">누구에게 물어볼까요?</h2>
+    <div class="field"><label>나이</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="t-min" min="19" max="90" value="${t.ageMin}" style="max-width:110px"><span>~</span><input type="number" id="t-max" min="19" max="99" value="${t.ageMax}" style="max-width:110px"><span>세</span></div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 16px">
+      <div class="field"><label for="t-sex">성별</label><select id="t-sex">${opt(['전체', '남자', '여자'], t.sex)}</select></div>
+      <div class="field"><label for="t-seg">직업</label><select id="t-seg">${opt(['전체', '대학생·취업준비생', '직장인', '전업주부', '은퇴·무직'], t.seg)}</select></div>
+      <div class="field"><label for="t-house">가구</label><select id="t-house">${opt(['전체', '1인 가구', '2인 가구', '3인 이상 가구'], t.house)}</select></div>
+      <div class="field"><label for="t-region">지역</label><select id="t-region">${opt(['전국', '수도권'], t.region)}</select></div></div>
+    <div class="field"><label>인원</label><div class="chips">${[10, 20, 30].map(v => `<button class="chip ${f.n === v ? 'on' : ''}" data-act="n" data-v="${v}">${v}명</button>`).join('')}</div></div>`;
+  if (st === 3) body = `
+    <div class="spread" style="margin-bottom:8px"><h2 style="margin:0">무엇을 물어볼까요?</h2>${f.editQ ? `<div class="row qtools"><button class="btn text" data-act="undoq" ${(f.qHist || []).length ? '' : 'disabled'}>↶ 되돌리기</button><button class="btn" data-act="editq">편집 마치기</button></div>` : '<button class="btn text" data-act="editq">문항 수정</button>'}</div>
+    <p class="muted">${f.qEdited ? '이 제품에 맞춰 준비한 문항이에요. 그대로 쓰거나 \'문항 수정\'에서 바꿀 수 있어요.' : `${esc(CATS[f.cat])}에 맞는 기본 문항이에요. 그대로 써도 충분해요.`}</p>
+    ${f.editQ ? f.questions.map((q, i) => `<div class="qline" data-ql="${i}"><span class="qh" data-drag="${i}" title="끌어서 순서 바꾸기" aria-label="끌어서 순서 바꾸기"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 4.5h10M3 8h10M3 11.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="qn">Q${i + 1}</span><span class="k">${q.type === 'mc' ? '객관식' : '주관식'}</span><div style="flex:1;display:grid;gap:8px"><input type="text" data-qi="${i}" data-k="text" value="${esc(q.text)}" aria-label="문항 ${i + 1}">${q.type === 'mc' ? `<input type="text" data-qi="${i}" data-k="options" value="${esc(q.options.filter(o => o !== UNK).join(', '))}" aria-label="선택지">` : ''}</div><button class="btn text" data-act="delq" data-v="${i}" aria-label="삭제">삭제</button></div>`).join('') + `<div class="row" style="margin-top:12px"><button class="btn" data-act="addq" data-v="mc">+ 객관식</button><button class="btn" data-act="addq" data-v="oe">+ 주관식</button><button class="btn text" data-act="resetq">기본 문항으로</button></div>`
+      : `<div class="sheet"><div class="sh-h">${f.img ? `<img src="${esc(f.img)}" alt="">` : ''}<div><b>${esc(f.name || '제품')}</b>${f.price ? `<span class="faint"> · ${esc(f.price)}</span>` : ''}${f.intro ? `<p class="sh-hl">${esc(f.intro.h)}</p><p class="sh-d">${esc(f.intro.p)}</p><ul class="sh-pts">${f.intro.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : f.desc ? `<p class="sh-d">${esc(f.desc)}</p>` : ''}${f.exp ? `<p class="sh-e"><b>체험 후기</b> ${esc(f.exp)}</p>` : ''}</div></div>
+        ${f.questions.map((q, i) => `<div class="sq"><div class="sq-t"><span class="sq-n">Q${i + 1}.</span><span>${esc(q.text)}</span></div>
+          ${q.type === 'mc' ? `<p class="sq-hint">하나만 골라 주세요 · 고른 이유도 함께 적어요</p><ul class="sq-o">${q.options.map(o => `<li><i></i>${esc(o)}</li>`).join('')}</ul>` : `<p class="sq-hint">자유롭게 적어 주세요</p><div class="sq-box"></div>`}</div>`).join('')}</div>`}`;
+  view.innerHTML = `<h1>새 리서치</h1>${ai}
+  <div class="stepper">${stepper}</div>
+  <div class="wiz one"><div>${body}${st === 2 ? `<p class="err" id="poolwarn">${poolWarn()}</p>` : ''}
+    <p class="err" id="err"></p>
+    <div class="navbar">${st > 1 ? '<button class="btn" data-act="prev">이전</button>' : '<span></span>'}${st < 3 ? '<button class="btn pri" data-act="next">다음</button>' : `<button class="btn pri" data-act="go" ${AI_STATE === 'ready' ? '' : 'disabled'}>응답 받기</button>`}</div>
+  </div></div>`;
+  view.querySelectorAll('textarea.grow').forEach(grow);
+}
+function readForm(){
+  const f = FORM, v = id => { const el = document.getElementById(id); return el ? el.value : null; }, set = (k, id) => { const x = v(id); if (x !== null) f[k] = x; };
+  set('name', 'f-name'); if (f.img && !Object.values(DEMO).some(d => d.name === f.name && d.img === f.img)) f.img = '';
+  set('desc', 'f-desc'); if (f.intro && !Object.values(DEMO).some(d => d.desc === f.desc && d.name === f.name)) f.intro = null; set('price', 'f-price'); set('desc', 'f-desc'); set('exp', 'f-exp'); set('features', 'f-feat'); set('purpose', 'f-purpose');
+  const t = f.target;
+  if (v('t-min') !== null) { t.ageMin = Math.min(Math.max(19, Number(v('t-min')) || 19), 99); t.ageMax = Math.max(t.ageMin, Math.min(Number(v('t-max')) || 99, 99)); t.sex = v('t-sex'); t.seg = v('t-seg'); t.house = v('t-house'); t.region = v('t-region'); }
+  document.querySelectorAll('[data-qi]').forEach(el => { const q = f.questions[Number(el.dataset.qi)]; if (!q) return;
+    if (el.dataset.k === 'text') { if (q.text !== el.value) f.qEdited = true; q.text = el.value; }
+    else { const base = el.value.split(/[,/]/).map(s => s.trim()).filter(Boolean).filter(x => x !== UNK), o = base.length >= 5 || q.role === 'price' || base.some(x => /모르/.test(x)) ? base : [...base, UNK]; if (o.join() !== q.options.join()) f.qEdited = true; q.options = o; } });
+  fixRoles(f.questions);
+}
+// 질문 역할은 선택지를 보고 정한다: 기본 질문 칸에 다른 질문을 덮어써도 리포트가 엉뚱한 제목을 달지 않게
+function fixRoles(qs){
+  const same = (o, ref) => o.filter(x => x !== UNK).join() === ref.join();
+  const want = q => q.type !== 'mc' ? null : (same(q.options, TRIAL5) || same(q.options, TRIAL5D)) ? 'trial' : same(q.options, PRICE5) ? 'price' : (same(q.options, REPEAT5) || same(q.options, RECO3)) ? 'repeat' : null;
+  const taken = {};
+  qs.forEach(q => { const w = want(q);
+    if (q.role === 'trial' && !w) { taken.trial = true; return; }               // 첫 구매 의향 질문은 선택지를 바꿔도 역할 유지
+    if (w && !taken[w]) { q.role = w; taken[w] = true; } else if (q.role !== 'trial') delete q.role; });
+  if (!qs.some(q => q.role === 'trial')) { const m = qs.find(q => q.type === 'mc'); if (m) m.role = 'trial'; }
+}
+function validStep(){
+  const f = FORM;
+  if (f.step === 1 && !f.cat) return '카테고리를 골라 주세요.';
+  if (f.step === 1 && (!f.name.trim() || !f.desc.trim() || !f.price.trim())) return '이름, 가격, 설명을 적어 주세요.';
+  if (f.step === 2 && pickPeople(f.target, 0, 1).pool < 1) return '조건에 맞는 후보가 없어요. 조건을 넓혀 주세요.';
+  if (f.step === 3 && !f.questions.some(q => q.text.trim())) return '문항을 하나 이상 적어 주세요.';
+  return '';
+}
+function start(){
+  const f = FORM, qs = f.questions.filter(q => q.text.trim());
+  const seed = Math.floor(Math.random() * 1e9), {picked} = pickPeople(f.target, f.n, seed), r = rngOf(seed + 7);
+  const run = {id: 'r' + Date.now().toString(36), created: new Date().toISOString(), seed, cat: f.cat, product: {name: f.name, price: f.price, desc: f.desc, features: f.features, purpose: f.purpose, exp: f.exp, img: f.img || '', intro: f.intro || null}, questions: JSON.parse(JSON.stringify(qs)), target: {...f.target}, personas: picked.map(p => build(p, r, f.cat)), responses: {}, status: 'running'};
+  saveRun(run); FORM = null; runSurvey(run);
+}
+
+/* ---------- 응답 수집 ---------- */
+function cardHTML(run, pp){
+  const r = run.responses[pp.id], q1 = run.questions.find(q => q.role === 'trial') || run.questions.find(q => q.type === 'mc'), q2 = run.questions.find(q => q.role === 'repeat');
+  let a = '<span class="wait"><span class="dot"></span>응답 중</span>';
+  if (r && r.error) a = `<span class="wait">응답을 받지 못했어요${ERRTXT[r.code] ? ` (${esc(ERRTXT[r.code])})` : ''}</span>`;
+  else if (r && q1) a = `<div><span class="ch ${tone(r.ans[q1.id].choice, q1.options)}">${esc(r.ans[q1.id].choice)}</span>${q2 ? `<span class="ch ${tone(r.ans[q2.id].choice, q2.options)}" title="${esc(q2.text)}">괜찮다면 ${esc(r.ans[q2.id].choice)}</span>` : ''}</div>`;
+  return `<div class="pc" id="pc-${pp.id}"><b>${esc(pp.nm)}</b><span class="who">${esc(who(pp))}</span>${a}</div>`;
+}
+function liveTally(run){
+  const q = run.questions.find(x => x.role === 'trial') || run.questions.find(x => x.type === 'mc'); if (!q) return '';
+  const c = tally(run, q); return `지금까지 ${q.options.map(o => `${esc(o)} ${c[o] || 0}`).join(' · ')}`;
+}
+function updateCard(run, pp){
+  const el = document.getElementById('pc-' + pp.id); if (el) el.outerHTML = cardHTML(run, pp);
+  const done = Object.keys(run.responses).length, bar = $('#prog'), cnt = $('#cnt'), lt = $('#lt');
+  if (bar) bar.style.width = (done / run.personas.length * 100) + '%';
+  if (cnt) cnt.textContent = `${done} / ${run.personas.length}명 응답`;
+  if (lt) lt.innerHTML = liveTally(run);
+}
+function renderRun(){
+  const run = getRun(CUR); if (!run) { location.hash = '#history'; return; }
+  const done = Object.keys(run.responses).length, errs = Object.values(run.responses).filter(x => x.error).length, all = done === run.personas.length;
+  view.innerHTML = `
+  <p class="faint" style="margin:0">${esc(CATS[run.cat])} · ${esc(targetText(run.target))}</p>
+  <div class="spread"><h1 style="margin:0">${esc(run.product.name)}</h1>${run.status === 'done' ? '<a class="btn pri" href="#report">결과 보기</a>' : ''}</div>
+  <div class="bar"><i id="prog" style="width:${done / run.personas.length * 100}%"></i></div>
+  <div class="spread"><span id="cnt" style="font-weight:600">${done} / ${run.personas.length}명 응답</span><span class="muted" id="lt">${liveTally(run)}</span></div>
+  ${run.status === 'running' ? '<p class="note" id="waitnote" style="margin-top:12px" aria-live="polite"></p>' : ''}
+  ${run.error ? `<p class="note warn" style="margin-top:14px">${esc(run.error)}</p>` : ''}
+  ${run.status === 'running' && all ? '<p class="note" style="margin-top:14px">응답을 모아 리포트를 만드는 중이에요…</p>' : ''}
+  ${errs && run.status === 'done' ? `<div class="row" style="margin-top:14px"><span class="muted">${errs}명이 응답하지 못했어요.</span><button class="btn" data-act="retry">다시 묻기</button></div>` : ''}
+  <div class="cards">${run.personas.map(pp => cardHTML(run, pp)).join('')}</div>`;
+}
+
+/* ---------- 리포트 ---------- */
+let TAB = 'sum', FILT = {ans: 'all', theme: null, q: ''}, SHOW_RERUN = false;
+function groupStats(run, q){
+  const P = okPeople(run), age = pp => pp.ag < 30 ? '20대' : pp.ag < 40 ? '30대' : pp.ag < 50 ? '40대' : pp.ag < 60 ? '50대' : '60대 이상';
+  let key = age; if (new Set(P.map(age)).size < 2) key = pp => pp.sg === '직장인·자영업' ? '직장인' : pp.sg;
+  const g = {}; P.forEach(pp => { const k = key(pp); (g[k] = g[k] || []).push(pp); });
+  return Object.entries(g).filter(([, v]) => v.length >= 3).sort((a, b) => b[1].length - a[1].length).slice(0, 2)
+    .map(([k, v]) => ({k, n: v.length, yes: v.filter(pp => run.responses[pp.id].ans[q.id].choice === q.options[0]).length}));
+}
+function copyText(run){
+  const S = run.summary || {}, sp = splitTrial(run); if (!sp) return '';
+  const L = [`[PreSona] ${run.product.name} (${run.product.price}) · ${targetText(run.target)} · 가상 응답 ${sp.P.length}명`, S.headline || '',
+    `- ${sp.yesOpt}: ${sp.yes.length}명 / 망설이거나 안 삼: ${sp.no.length}명`];
+  const y = themeRows(run, S.yes || S.pos)[0], nn = themeRows(run, S.no || S.neg)[0];
+  if (y) L.push(`- 사 보겠다는 이유 1위: ${y.label} (${y.ids.length}명)`); if (nn) L.push(`- 망설이는 이유 1위: ${nn.label} (${nn.ids.length}명)`);
+  (S.insights || []).forEach(x => L.push('· ' + (typeof x === 'string' ? x : x.h ? x.h + ' — ' + (x.d || '') : x.t)));
+  (S.fixes || []).forEach((f, i) => L.push(`개선 ${i + 1}. ${typeof f === 'string' ? f : (f.h || f.t)}`));
+  L.push('※ 가상 페르소나 응답이며 실제 구매율이 아니에요.');
+  return L.filter(Boolean).join('\n');
+}
+const YES_GROUP = (run, q) => q.options[0];
+function splitTrial(run){
+  const q = run.questions.find(x => x.role === 'trial') || run.questions.find(x => x.type === 'mc');
+  if (!q) return null;
+  const P = okPeople(run), yesOpts = q.options.length >= 5 ? q.options.slice(0, 2) : [q.options[0]], multi = yesOpts.length > 1;
+  const yes = P.filter(pp => yesOpts.includes(run.responses[pp.id].ans[q.id].choice)), no = P.filter(pp => !yesOpts.includes(run.responses[pp.id].ans[q.id].choice));
+  return {q, P, yes, no, yesOpts, multi, yesOpt: multi ? '구매 의향 있음' : yesOpts[0]};
+}
+function ring(parts, total, big, sub){
+  const R = 70, C = 2 * Math.PI * R; let off = 0;
+  const segs = parts.map(p => { const f = total ? p.v / total : 0; const len = Math.max(f * C - (f > 0 && f < 1 ? 3 : 0), 0); const el = f ? `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${p.c}" stroke-width="20" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off * C}" transform="rotate(-90 90 90)"><title>${esc(p.l)} ${p.v}명</title></circle>` : ''; off += f; return el; }).join('');
+  return `<svg viewBox="0 0 180 180" class="ring" role="img" aria-label="${esc(sub)} ${esc(big)}"><circle r="${R}" cx="90" cy="90" fill="none" stroke="var(--soft)" stroke-width="20"/>${segs}
+    <text x="90" y="92" text-anchor="middle" font-size="38" font-weight="800" fill="var(--ink)">${esc(big)}</text><text x="90" y="118" text-anchor="middle" font-size="14" fill="var(--sub)">${esc(sub)}</text></svg>`;
+}
+function reasonList(run, list, color, kind, allow){
+  const rows = themeRows(run, list).map(t => allow ? {...t, ids: t.ids.filter(id => allow.has(id))} : t).filter(t => t.ids.length).sort((a, b) => b.ids.length - a.ids.length).slice(0, 3); if (!rows.length) return '<p class="muted">묶을 만한 이유가 없었어요. 응답 원본에서 직접 확인해 주세요.</p>';
+  const max = rows[0].ids.length;
+  return `<ol class="rlist">${rows.map((t, i) => `<li><button class="rrow" data-act="goth" data-v="${esc(kind + '|' + t.label)}"><span class="rk">${i + 1}</span><span class="rl">${esc(t.label)}</span><span class="rb"><i style="width:${t.ids.length / max * 100}%;background:${color}"></i></span><span class="rn">${t.ids.length}명 언급</span></button></li>`).join('')}</ol>`;
+}
+function groupLine(run, sp){
+  const has = run.cat === 'food' && run.personas.some(pp => (pp.attrs || []).some(a => a.k === '건강 관심'));
+  const P = sp.P, pct = (a, b) => b ? Math.round(a / b * 100) : 0, yes = pp => sp.yes.includes(pp);
+  const G = has ? [['건강에 관심 있는', P.filter(healthy)], ['건강에 특별한 관심이 없는', P.filter(pp => !healthy(pp))]]
+    : (() => { const age = pp => pp.ag < 30 ? '20대 이하' : pp.ag < 40 ? '30대' : pp.ag < 50 ? '40대' : '50대 이상'; const g = {}; P.forEach(pp => { (g[age(pp)] = g[age(pp)] || []).push(pp); }); return Object.entries(g).filter(([, v]) => v.length >= 3).sort(); })();
+  if (G.length < 2 || G.some(([, v]) => v.length < 3)) return '';
+  return `<div class="grp"><p class="gt">${sp.multi ? '누가 사려고 했나요?' : `누가 '${esc(sp.yesOpt)}'고 했나요?`}</p>${G.map(([k, v]) => { const y = v.filter(yes).length; return `<div class="gr"><p><b>${esc(k)} ${v.length}명</b> 중 <b class="gy">${y}명(${pct(y, v.length)}%)</b>이 ${sp.multi ? '사려고 했어요' : `'${esc(sp.yesOpt)}'고 했어요`}</p><span class="t"><i style="width:${pct(y, v.length)}%"></i></span></div>`; }).join('')}${has ? '<p class="faint" style="margin:8px 0 0">건강 관심은 페르소나의 취미·생활 기록에 운동, 식단, 혈당, 체중 같은 단어가 있는지로 나눴어요 (근거 등급 C).</p>' : ''}</div>`;
+}
+function qResult(run, q){
+  const c = tally(run, q), n = Object.values(c).reduce((a, b) => a + b, 0) || 1, max = Math.max(...Object.values(c), 1);
+  const etc = q.options.includes('기타') ? okPeople(run).filter(pp => run.responses[pp.id].ans[q.id].choice === '기타').map(pp => run.responses[pp.id].ans[q.id].reason).filter(Boolean) : [];
+  return `<div class="qr"><p class="qt">${esc(q.text)}</p>${q.options.map(o => `<div class="hbar sm"><span>${esc(o)}</span><span class="t"><i style="width:${(c[o] || 0) / max * 100}%;background:${q.plain ? 'var(--pri)' : COL[tone(o, q.options)]}"></i></span><span class="p">${c[o] || 0}명</span></div>`).join('')}
+    ${etc.length ? `<p class="faint" style="margin:6px 0 0">기타: ${etc.slice(0, 6).map(x => esc(x.replace(/요\.?$/, '').replace(/[.。]$/, ''))).join(' · ')}</p>` : ''}</div>`;
+}
+function summaryTab(run){
+  const S = run.summary, sp = splitTrial(run);
+  if (!sp) return '<div class="empty">객관식 문항이 없어 요약할 수 없어요. 응답 원본을 확인해 주세요.</div>';
+  const n = sp.P.length, q = sp.q, c = tally(run, q), O = q.options;
+  const cmp = run.compareOf ? getRun(run.compareOf) : null;
+  let cmpHTML = '';
+  if (cmp) { const sa = splitTrial(cmp); const pa = Math.round(sa.yes.length / (sa.P.length || 1) * 100), pb = Math.round(sp.yes.length / (n || 1) * 100);
+    cmpHTML = `<div class="cmp"><b>조건 비교</b> · ${esc(cmp.product.price)} → ${esc(run.product.price)}: '${esc(sp.yesOpt)}' ${pa}% → <b>${pb}%</b> (${pb - pa >= 0 ? '+' : ''}${pb - pa}%p)</div>`; }
+  const rep = run.questions.find(x => x.role === 'repeat');
+  const keep = rep ? sp.yes.filter(pp => run.responses[pp.id].ans[rep.id].choice === rep.options[0]).length : 0;
+  const yesL = S ? (S.yes || S.pos) : null, noL = S ? (S.no || S.neg) : null, gen = S && S.generic ? (t => t && {...t, ids: t.ids.filter(id => sp.no.some(pp => pp.id === id))})(themeRows(run, [S.generic])[0]) : null;
+  const noParts = O.slice(sp.yesOpts.length).map(o => ({l: o, v: c[o] || 0, c: COL[tone(o, O)]}));
+  const yS = new Set(sp.yes.map(pp => pp.id)), nS = new Set(sp.no.map(pp => pp.id));
+  const tN = label => { const y = themeRows(run, yesL || []).find(t => t.label === label), x = themeRows(run, noL || []).find(t => t.label === label); return y ? y.ids.filter(id => yS.has(id)).length : x ? x.ids.filter(id => nS.has(id)).length : null; };
+  const fixes = S && Array.isArray(S.fixes) ? S.fixes.slice(0, 3).map(f => typeof f === 'string' ? {t: f} : f).map(f => { const n2 = f.from ? tN(f.from) : null; return n2 === null ? f : {...f, n: n2}; }) : [];
+  const ins = S && Array.isArray(S.insights) ? S.insights.slice(0, 3) : S && S.segments ? [S.segments] : [];
+  const others = run.questions.filter(x => x.type === 'mc' && x !== q);
+  return `${cmpHTML}
+  <section class="rblock">
+    <div class="rv">${ring(sp.yesOpts.map(o => ({l: o, v: c[o] || 0, c: COL[tone(o, O)]})), n, `${sp.yes.length}명`, `${n}명 중 · ${Math.round(sp.yes.length / (n || 1) * 100)}%`)}
+      <p class="rcap"><b>${sp.multi ? '사려는 사람' : esc(sp.yesOpt)}</b></p>${sp.multi ? `<p class="faint rsub">${sp.yesOpts.map(o => `<span class="dotk" style="--c0:${COL[tone(o, O)]}">${esc(o)} ${c[o] || 0}</span>`).join(' ')}</p>` : ''}
+      ${rep && sp.yes.length ? `<p class="faint rsub">이 중 ${keep}명은 ${esc(REP_TITLE[run.cat] ? REP_TITLE[run.cat].replace('?', '') : '괜찮다면')} '${esc(rep.options[0])}'고 했어요</p>` : ''}</div>
+    <div class="rt"><h2>구매하려는 이유</h2><p class="rnote">응답 이유를 주제별로 묶었어요. 한 사람이 여러 이유를 말하면 각각 셌어요.</p>${yesL ? reasonList(run, yesL, 'var(--pos)', 'yes', new Set(sp.yes.map(pp => pp.id))) : '<p class="muted">요약이 없어요.</p>'}</div>
+  </section>
+  <section class="rblock">
+    <div class="rv">${ring(noParts, n, `${sp.no.length}명`, `${n}명 중 · ${Math.round(sp.no.length / (n || 1) * 100)}%`)}
+      <p class="rcap"><b>망설이거나 안 사겠다</b></p>
+      <p class="faint rsub">${noParts.map(p => `<span class="dotk" style="--c0:${p.c}">${esc(SHORT[p.l] || p.l.replace('해 보겠다', '').replace(' 않겠다', ' 않음'))} ${p.v}</span>`).join(' ')}</p></div>
+    <div class="rt"><h2>구매를 망설이는 이유</h2><p class="rnote">응답 이유를 주제별로 묶었어요. 한 사람이 여러 이유를 말하면 각각 셌어요.</p>${noL ? reasonList(run, noL, 'var(--neg)', 'no', new Set(sp.no.map(pp => pp.id))) : '<p class="muted">요약이 없어요.</p>'}
+      ${gen && gen.ids.length ? `<p class="gnote">'${esc(gen.label)}' ${gen.ids.length}명은 순위에서 뺐어요. 신제품이면 흔히 나오는 반응이라서요.</p>` : ''}</div>
+  </section>
+  ${S ? `<section class="sec"><h2>핵심 요약</h2><div class="fixes">${ins.map((x, i) => { const it = typeof x === 'string' ? {d: x} : x.h ? x : {d: x.t}; return `<div class="fx"><span class="fn">${i + 1}</span>${it.h ? `<p class="fh">${esc(it.h)}</p>` : ''}<p class="fd">${esc(it.d || '')}</p></div>`; }).join('')}</div>${groupLine(run, sp)}</section>
+  ${fixes.length ? `<section class="sec"><h2>개선점</h2><div class="fixes">${fixes.map((f, i) => `<div class="fx"><span class="fn">${i + 1}</span><p class="fh">${esc(f.h || f.t)}</p>${f.h && f.d ? `<p class="fd">${esc(f.d)}</p>` : ''}${f.from ? `<span class="faint">근거 · '${esc(f.from)}'${f.n ? ` ${f.n}명 언급` : ''}</span>` : ''}</div>`).join('')}</div></section>` : ''}`
+  : `<div class="note warn" style="margin-top:28px"><div class="spread"><span>응답 요약을 만들지 못했어요. 숫자와 응답 원본은 그대로 볼 수 있어요.</span><button class="btn" data-act="resum" ${SAMPLE ? '' : 'disabled'}>요약 다시 만들기</button></div></div>`}
+  ${others.length ? `<section class="sec qres"><h2>질문별 결과</h2><div class="qgrid">${others.map(x => qResult(run, x)).join('')}</div>
+    ${flags(run).length ? `<div style="margin-top:14px">${flags(run).map(x => `<p class="faint" style="margin:0 0 4px">· ${esc((run.questions.find(qq => qq.id === x.q) || {}).text || x.q)} ${esc(x.t)}</p>`).join('')}</div>` : ''}</section>` : ''}
+  <p class="faint" style="margin-top:28px">가상 페르소나의 응답이에요. 실제 구매율이 아니라 실제 조사에서 확인할 가설로 읽어 주세요.${sp.yes.length / (n || 1) >= .6 ? ` 시도 의향이 높은데, AI 페르소나는 실제보다 호의적으로 답하는 경향이 있어요.` : ''}</p>`;
+}
+function respCard(run, pp, i, q){
+  const r = run.responses[pp.id], a = r.ans[q.id], t = tone(a.choice, q.options);
+  return `<button class="rc" data-act="person" data-v="${esc(pp.id)}">
+    <span class="rc-h">${avatar(i, pp.sx === '여자')}<span><b>${esc(pp.nm)}</b><span class="faint">${esc(who(pp))}</span></span></span>
+    <span class="rc-b"><span class="ch ${t}">${esc(a.choice)}</span>${healthy(pp) ? '<span class="tag">건강 관심</span>' : ''}</span>
+    <span class="rc-q">"${esc(a.reason)}"</span></button>`;
+}
+function responsesTab(run){
+  const sp = splitTrial(run); if (!sp) return '';
+  const S = run.summary || {}, f = FILT, idx = pp => run.personas.indexOf(pp);
+  const yS = new Set(sp.yes.map(pp => pp.id)), nS = new Set(sp.no.map(pp => pp.id)), only = (arr, set) => arr.map(t => ({...t, ids: t.ids.filter(id => set.has(id))}));
+  const themes = [...only(themeRows(run, S.yes || S.pos), yS).map(t => ({...t, kind: 'yes'})), ...only(themeRows(run, S.no || S.neg), nS).map(t => ({...t, kind: 'no'})), ...(S.generic ? only(themeRows(run, [S.generic]), nS).map(t => ({...t, kind: 'no'})) : [])];
+  const th = f.theme ? themes.find(t => t.kind + '|' + t.label === f.theme) : null;
+  let list = f.ans === 'yes' ? sp.yes : f.ans === 'no' ? sp.no : sp.P;
+  if (th) list = sp.P.filter(pp => th.ids.includes(pp.id));
+  const errs = run.personas.length - sp.P.length;
+  return `<div class="filters"><div class="chips">
+      <button class="chip ${f.ans === 'all' && !th ? 'on' : ''}" data-act="fans" data-v="all">전체<small>${sp.P.length}</small></button>
+      <button class="chip ${f.ans === 'yes' && !th ? 'on' : ''}" data-act="fans" data-v="yes">${esc(sp.yesOpt)}<small>${sp.yes.length}</small></button>
+      <button class="chip ${f.ans === 'no' && !th ? 'on' : ''}" data-act="fans" data-v="no">망설이거나 안 삼<small>${sp.no.length}</small></button>
+      ${th ? `<button class="chip on" data-act="fans" data-v="all">${esc(th.label)}<small>${th.ids.length}</small> ✕</button>` : ''}</div></div>
+  ${errs ? `<p class="faint">응답하지 못한 ${errs}명은 빠져 있어요.</p>` : ''}
+  <div class="rcards">${list.map(pp => respCard(run, pp, idx(pp), sp.q)).join('') || '<div class="empty">조건에 맞는 응답이 없어요.</div>'}</div>
+  <p class="faint" style="margin-top:18px">카드를 누르면 그 사람의 전체 답변과 프로필을 볼 수 있어요.</p>`;
+}
+function personModal(run, id){
+  const pp = run.personas.find(x => x.id === id); if (!pp) return;
+  const r = run.responses[pp.id], i = run.personas.indexOf(pp);
+  const rows = run.questions.map(q => q.type === 'mc' ? `<dt>${esc(q.text)}</dt><dd><b>${esc(r.ans[q.id].choice)}</b>${r.ans[q.id].reason ? ` · ${esc(r.ans[q.id].reason)}` : ''}</dd>` : `<dt>${esc(q.text)}</dt><dd>${esc(r.ans[q.id].text)}</dd>`).join('');
+  const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+  m.innerHTML = `<div class="mbox"><button class="mx" data-close aria-label="닫기">✕</button>
+    <div class="rc-h" style="margin-bottom:14px">${avatar(i, pp.sx === '여자')}<span><b style="font-size:19px">${esc(pp.nm)}</b><span class="faint">${esc(who(pp))} · ${esc(pp.rg)}</span></span></div>
+    <p style="margin:0 0 18px">${esc(pp.p)}</p>
+    <h3>답변</h3><dl class="mdl">${rows}${r.need && r.need !== '없음' ? `<dt>더 알고 싶은 것</dt><dd>${esc(r.need)}</dd>` : ''}</dl>
+    <h3>프로필 속성</h3><dl class="mdl">${pp.attrs.map(x => `<dt>${esc(x.k)}</dt><dd class="attr"><span>${esc(x.v)}</span><i class="g ${x.g}" title="${esc(x.s)}">${x.g}</i></dd>`).join('')}
+      <dt>취미·관심사</dt><dd>${esc(String(pp.hb).replace(/[\[\]']/g, ''))}</dd></dl></div>`;
+  const close = () => { m.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = e => { if (e.key === 'Escape') close(); };
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', esc_); document.body.appendChild(m); m.querySelector('.mx').focus();
+}
+function renderReport(sample){
+  const run = sample ? SAMPLE_RUN : getRun(CUR);
+  if (!run) { if (sample) view.innerHTML = '<div class="empty">샘플 리포트를 불러오지 못했어요.</div>'; else location.hash = '#history'; return; }
+  if (!sample) CUR = run.id;
+  const S = run.summary || {}, n = okPeople(run).length;
+  view.innerHTML = `
+  ${sample ? `<div class="note" style="margin-bottom:24px"><div class="spread"><span>미리 만들어 둔 예시 결과예요. 내 제품으로도 2~3분이면 같은 리포트를 받을 수 있어요.</span><a class="btn pri" href="#new">내 제품으로 해 보기</a></div></div>` : ''}
+  <h1 class="rh1">${esc(S.headline || run.product.name + ' 결과')}</h1>
+  <div class="pcard${run.product.img ? ' has-img' : ''}">
+    ${run.product.img ? `<figure class="pimg"><img src="${esc(run.product.img)}" alt="${esc(run.product.name)} 패키지"><figcaption>AI로 만든 예시 이미지예요</figcaption></figure>` : ''}
+    <div class="pbody"><p class="pk">조사한 제품</p><h2>${esc(run.product.name)}</h2>
+      <p class="pd">${esc(run.product.desc)}</p>
+      <div class="pchips"><span>${esc(run.product.price)}</span>${String(run.product.features || '').split(/,\s*/).filter(Boolean).slice(0, 4).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+      <p class="faint" style="margin:14px 0 0">만난 고객 · ${esc(targetText(run.target))} · ${n}명</p></div></div>
+  <div class="row" style="margin-top:16px"><button class="btn" data-act="copy">요약 복사</button><button class="btn" data-act="export">결과 파일 내려받기</button><button class="btn" data-act="rerunbox">조건 바꿔 다시 묻기</button></div>
+  ${SHOW_RERUN ? `<div class="rerun"><p style="margin:0 0 12px">같은 ${run.personas.length}명에게 가격이나 설명만 바꿔 다시 물어봐요. 무엇이 반응을 바꾸는지 볼 수 있어요.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px"><div class="field"><label for="re-price">새 가격</label><input type="text" id="re-price" value="${esc(run.product.price)}"></div></div><div class="field"><label for="re-feat">주요 특징</label><textarea id="re-feat" rows="3" class="grow">${esc(run.product.desc)}</textarea></div>
+    <div class="field"><label>문항</label><p class="faint" style="margin:0 0 8px">가격을 바꾸면 문항 속 가격도 함께 바뀌어요. 문장은 직접 고칠 수 있지만, 원래 조사와 비교하기 위해 선택지와 문항 수는 그대로예요.</p>
+      <div class="reqs">${run.questions.map((q, i) => `<div class="reqrow"><span class="qn">Q${i + 1}</span><input type="text" data-req="${i}" value="${esc(q.text)}" aria-label="문항 ${i + 1}"></div>`).join('')}</div></div>
+    <div class="row"><button class="btn pri" data-act="rerun" ${SAMPLE ? '' : 'disabled'}>다시 묻기</button><button class="btn text" data-act="rerunbox">취소</button></div></div>` : ''}
+  <div class="tabs" role="tablist"><button role="tab" class="${TAB === 'sum' ? 'on' : ''}" data-act="tab" data-v="sum">요약 리포트</button><button role="tab" class="${TAB === 'raw' ? 'on' : ''}" data-act="tab" data-v="raw">응답 원본 ${n}</button></div>
+  <div id="tabbody">${TAB === 'sum' ? summaryTab(run) : responsesTab(run)}</div>`;
+}
+// 가격 바꾸기: 옛 가격 숫자(예: 79,000원)를 새 가격 숫자로 바꾼다. 쉼표 유무는 상관없이 같은 금액이면 바꾼다
+const won = p => { const m = String(p || '').match(/(\d[\d,]*)\s*원/); return m ? {d: m[1].replace(/,/g, ''), t: m[1]} : null; };
+const swapPrice = (text, oldP, newP) => { const a = won(oldP), b = won(newP); if (!a || !b || a.d === b.d) return text; return String(text || '').replace(/(\d[\d,]*)(\s*원)/g, (m, n, w) => n.replace(/,/g, '') === a.d ? b.t + w : m); };
+function rerun(){
+  const old = location.hash === '#sample' ? SAMPLE_RUN : getRun(CUR); if (!old) return;
+  const price = ($('#re-price') || {}).value || old.product.price, feat = ($('#re-feat') || {}).value ?? old.product.desc;
+  const sw = t => swapPrice(t, old.product.price, price);
+  const intro = old.product.intro ? {...old.product.intro, h: sw(old.product.intro.h), p: sw(old.product.intro.p), pts: (old.product.intro.pts || []).map(sw)} : old.product.intro;
+  const run = {...JSON.parse(JSON.stringify(old)), id: 'r' + Date.now().toString(36), created: new Date().toISOString(), product: {...old.product, price, desc: sw(feat), exp: sw(old.product.exp), features: sw(old.product.features), intro}, responses: {}, summary: null, status: 'running', compareOf: old.id};
+  run.questions.forEach((q, i) => { const el = document.querySelector(`[data-req="${i}"]`); q.text = el && el.value.trim() ? (el.dataset.touched ? el.value : sw(el.value)) : sw(q.text); });
+  delete run.sample; SHOW_RERUN = false; saveRun(run); runSurvey(run);
+}
+
+/* ---------- 내 리서치 ---------- */
+function renderHistory(){
+  view.innerHTML = `<h1>내 리서치</h1><p class="muted">이 브라우저에 저장돼요. 최근 20개까지 보관해요.</p>
+  ${RUNS.length ? `<div class="hist" style="margin-top:20px">${RUNS.map(r => { const sp0 = splitTrial(r), n = okPeople(r).length, p = sp0 && n ? Math.round(sp0.yes.length / n * 100) : null;
+    return `<div class="hrow"><a href="#report" data-open="${esc(r.id)}"><div><b>${esc(r.product.name)}</b>${r.compareOf ? ' <span class="faint">· 조건 비교</span>' : ''}<div class="faint">${esc(CATS[r.cat] || '')} · ${esc(r.product.price)} · ${esc(targetText(r.target))} · ${new Date(r.created).toLocaleDateString('ko-KR')}</div></div>
+      <div>${r.status === 'done' && p !== null ? `<div class="pct">${p}%</div><div class="faint">${esc(sp0.multi ? '사려는 사람' : sp0.yesOpt)}</div>` : `<span class="faint">${r.status === 'done' ? '' : '진행 중'}</span>`}</div></a><button class="hdel" data-act="del" data-v="${esc(r.id)}" aria-label="${esc(r.product.name)} 삭제">삭제</button></div>`; }).join('')}</div>`
+  : '<div class="empty" style="margin-top:20px">아직 리서치가 없어요.<br><a href="#new">새 리서치 시작하기</a> 또는 <a href="#sample">샘플 리포트 보기</a></div>'}`;
+}
+
+/* ---------- 이벤트 ---------- */
+view.addEventListener('click', e => {
+  const open = e.target.closest('[data-open]');
+  if (open) { CUR = open.dataset.open; TAB = 'sum'; const r = getRun(CUR); if (r && r.status !== 'done') { e.preventDefault(); location.hash = '#run'; } return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, v = b.dataset.v;
+  if (location.hash === '#new') {
+    readForm(); const err = () => { const m = validStep(); const el = $('#err'); if (el) el.textContent = m; return m; };
+    if (act === 'demo') { const d = DEMO[v]; FORM = {...blankForm(), ...JSON.parse(JSON.stringify(d)), questions: (d.qs ? JSON.parse(JSON.stringify(d.qs)) : d.useSampleQs && SAMPLE_RUN ? JSON.parse(JSON.stringify(SAMPLE_RUN.questions)) : cloneQs(d.cat)).map(q => q.role === 'trial' ? {...q, text: q.text.replace(' 한 번 ', ' '), options: d.cat === 'digital' ? TRIAL5D : TRIAL5} : q.role === 'price' ? {...q, options: PRICE5} : q.role === 'repeat' && CONSUMABLE.includes(d.cat) ? {...q, options: REPEAT5} : q), qEdited: !!(d.qs || d.useSampleQs)}; renderNew(); return; }
+    if (act === 'cat') { FORM.cat = v; if (!FORM.qEdited) FORM.questions = cloneQs(v); renderNew(); return; }
+    if (act === 'n') { FORM.n = Number(v); renderNew(); return; }
+    if (act === 'next') { if (err()) return; FORM.step++; renderNew(); window.scrollTo(0, 0); return; }
+    if (act === 'prev') { FORM.step--; renderNew(); return; }
+    if (act === 'editq') { FORM.editQ = !FORM.editQ; if (FORM.editQ) { FORM.qBase = qSnap(); FORM.qHist = []; qMark(); } else { FORM.qHist = []; FORM.qBase = null; } renderNew(); return; }
+    if (act === 'undoq') { const h = FORM.qHist || []; if (h.length) qLoad(h.pop()); renderNew(); return; }
+    if (act === 'cancelq') { if (FORM.qBase) qLoad(FORM.qBase); FORM.editQ = false; FORM.qHist = []; FORM.qBase = null; renderNew(); return; }
+    if (act === 'clear') { if (!FORM.clearAsk) { FORM.clearAsk = true; renderNew(); setTimeout(() => { if (FORM.clearAsk) { FORM.clearAsk = false; if (location.hash === '#new') renderNew(); } }, 4000); return; } FORM = blankForm(); renderNew(); return; }
+    if (act === 'delq') { qPush(); FORM.questions.splice(Number(v), 1); FORM.qEdited = true; qMark(); renderNew(); return; }
+    if (act === 'addq') { qPush(); FORM.questions.push(v === 'mc' ? {id: 'q' + Date.now() % 100000, type: 'mc', text: '', options: ['그렇다', '보통이다', '아니다', UNK]} : {id: 'q' + Date.now() % 100000, type: 'oe', text: ''}); FORM.qEdited = true; qMark(); renderNew(); return; }
+    if (act === 'resetq') { qPush(); FORM.questions = cloneQs(FORM.cat); FORM.qEdited = false; qMark(); renderNew(); return; }
+    if (act === 'go') { if (err()) return; start(); return; }
+  }
+  const sample = location.hash === '#sample', run = sample ? SAMPLE_RUN : getRun(CUR);
+  if (act === 'tab') { TAB = v; renderReport(sample); return; }
+  if (act === 'rerunbox') { SHOW_RERUN = !SHOW_RERUN; renderReport(sample); return; }
+  if (act === 'rerun') { rerun(); return; }
+  if (act === 'fans') { FILT.ans = v; FILT.theme = null; $('#tabbody').innerHTML = responsesTab(run); return; }
+  if (act === 'goth') { FILT = {ans: 'all', theme: v, q: ''}; TAB = 'raw'; renderReport(sample); window.scrollTo({top: $('.tabs').getBoundingClientRect().top + window.scrollY - 90}); return; }
+  if (act === 'person') { personModal(run, v); return; }
+  if (act === 'del') { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '정말 삭제'; b.classList.add('sure'); setTimeout(() => { if (b.isConnected) { b.dataset.sure = ''; b.textContent = '삭제'; b.classList.remove('sure'); } }, 3000); return; }
+    RUNS = RUNS.filter(r => r.id !== v); store.set(RUNS); renderHistory(); return; }
+  if (act === 'export' && run) {
+    const name = 'presona_' + String(run.product.name || 'result').replace(/[^\w가-힣]+/g, '_').slice(0, 30) + '_' + String(run.created || '').slice(0, 10) + '.json';
+    const reset = t => { b.textContent = t; b.disabled = false; setTimeout(() => { b.textContent = '결과 파일 내려받기'; }, 2500); };
+    b.disabled = true;
+    (window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null)).then(dl => {
+      if (!dl) return reset('이 화면에서는 내려받을 수 없어요');
+      return dl.save({filename: name, data: JSON.stringify(run)}).then(() => reset('내려받았어요'), e => reset(e && e.code === 'declined' ? '취소했어요' : '내려받지 못했어요'));
+    }); return; }
+  if (act === 'copy') { const t = copyText(run); try { navigator.clipboard.writeText(t).then(() => { b.textContent = '복사했어요'; setTimeout(() => { b.textContent = '요약 복사'; }, 1800); }, () => { b.textContent = '복사하지 못했어요'; }); } catch (x) { b.textContent = '복사하지 못했어요'; } return; }
+  if (act === 'resum' && run) { b.disabled = true; b.textContent = '요약하는 중…'; summarize(run).then(() => { saveRun(run); renderReport(sample); }); return; }
+  if (act === 'retry' && run) { run.error = null; run.status = 'running'; runSurvey(run); return; }
+});
+// 문항 순서: 손잡이(≡)를 눌러 끌어다 놓기. 마우스와 터치 모두 pointer 이벤트로 처리
+view.addEventListener('pointerdown', e => {
+  const h = e.target.closest('[data-drag]'); if (!h || location.hash !== '#new' || !FORM) return;
+  e.preventDefault(); const from = Number(h.dataset.drag), rows = [...view.querySelectorAll('[data-ql]')], y0 = e.clientY; let to = from;
+  rows[from].classList.add('drag'); document.body.classList.add('dragging');
+  const move = ev => { rows[from].style.transform = `translateY(${ev.clientY - y0}px)`; rows.forEach(r => r.classList.remove('ins-b', 'ins-a')); let k = rows.findIndex((r, ri) => { if (ri === from) return false; const b = r.getBoundingClientRect(); return ev.clientY < b.top + b.height / 2; }); if (k < 0) k = rows.length;
+    to = k > from ? k - 1 : k; if (to === from) return; if (k < rows.length) rows[k].classList.add('ins-b'); else rows[rows.length - 1].classList.add('ins-a'); };
+  const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); document.body.classList.remove('dragging');
+    readForm(); if (to !== from) { qPush(); const Q = FORM.questions, [q] = Q.splice(from, 1); Q.splice(to, 0, q); FORM.qEdited = true; qMark(); } renderNew(); };
+  document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+});
+view.addEventListener('input', e => {
+  if (e.target.matches && e.target.matches('textarea.grow')) grow(e.target);
+  if (location.hash === '#new' && FORM) { readForm(); const s = $('#poolwarn'); if (s) s.textContent = poolWarn(); }
+  if (e.target.matches && e.target.matches('[data-req]')) e.target.dataset.touched = '1';
+  if (e.target.id === 're-price') { const old = location.hash === '#sample' ? SAMPLE_RUN : getRun(CUR); if (old) document.querySelectorAll('[data-req]').forEach(el => { if (!el.dataset.touched) el.value = swapPrice(old.questions[Number(el.dataset.req)].text, old.product.price, e.target.value); }); }
+  if (e.target.id === 'fq') { FILT.q = e.target.value; const run = location.hash === '#sample' ? SAMPLE_RUN : getRun(CUR); const pos = e.target.selectionStart; $('#tabbody').innerHTML = responsesTab(run); const el = $('#fq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } }
+});
+view.addEventListener('change', e => { if (location.hash === '#new' && FORM) { readForm(); if (FORM.editQ && e.target.closest('[data-qi]') && qSnap() !== FORM.qLast) { qPush(); qMark(); const u = $('[data-act=undoq]'); if (u) u.disabled = false; } const s = $('#poolwarn'); if (s) s.textContent = poolWarn(); } });
+
+/* ---------- 라우터 ---------- */
+let LAST = '';
+function route(){
+  if (!PEOPLE) return;
+  const h = (location.hash || '#home').slice(1);
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === h || (h === 'report' && a.dataset.r === 'history') || (h === 'run' && a.dataset.r === 'new')));
+  if (h !== LAST) { TAB = 'sum'; FILT = {ans: 'all', theme: null, q: ''}; SHOW_RERUN = false; }
+  if (h === 'new') renderNew();
+  else if (h === 'run') renderRun();
+  else if (h === 'report') renderReport(false);
+  else if (h === 'sample') renderReport(true);
+  else if (h === 'history') renderHistory();
+  else if (h === 'method') renderMethod();
+  else renderHome();
+  if (h !== LAST) window.scrollTo(0, 0);
+  LAST = h;
+}
+window.addEventListener('hashchange', route);
+if (!CUR && RUNS.length) CUR = RUNS[0].id;
+
+}
+</script>
+</body>
+</html>
